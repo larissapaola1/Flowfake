@@ -1,0 +1,15 @@
+torch
+diffusers
+transformers
+accelerate
+sentencepiece
+protobuf
+pycocotools
+pillow
+numpy
+pandas
+pyyaml
+tqdm
+scikit-learn
+matplotlib
+jupyter
