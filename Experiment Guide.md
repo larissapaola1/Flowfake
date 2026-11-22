@@ -17,9 +17,9 @@ Each model first encodes the input image into a compressed numerical representat
 
 | Method | What we do |
 | --- | --- |
-| **VAE only (shallow)** | Decode the latent directly. This measures how much changes during encoding and decoding alone. |
+| **VAE (shallow)** | Decode the latent directly. This measures how much changes during encoding and decoding alone. |
 | **One step (medium)** | Add a fixed amount of noise to the latent, use one model prediction to estimate the clean latent, then decode it. |
-| **Full inversion (deep)** | Run the model backward over several steps to move the latent toward noise. Then run it forward from that point and decode the resulting latent. |
+| **Full ODE inversion (deep)** | Run the model backward over several steps to move the latent toward noise. Then run it forward from that point and decode the resulting latent. |
 
 The one-step and full-inversion methods follow each model’s noise and timestep conventions. Full inversion is approximate. A closer reconstruction only helps detection if it improves separation between real and generated images.
 
