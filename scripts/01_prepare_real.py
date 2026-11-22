@@ -3,7 +3,6 @@
 import json
 from fcntl import LOCK_EX, flock
 from pathlib import Path
-from random import Random
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
@@ -21,7 +20,7 @@ if not person_ids:  # stop if the person category is missing
     raise ValueError("the coco instances file is missing the person category")
 people = set(instances.getImgIds(catIds=person_ids))  # gather image ids tagged person
 image_ids = (instances.imgs.keys() & captions.imgToAnns.keys()) - people  # keep captioned photos without person labels
-images = instances.loadImgs(sorted(image_ids))  # sort ids so the seeded sample is repeatable
+images = instances.loadImgs(sorted(image_ids))
 
 filtered.parent.mkdir(parents=True, exist_ok=True)
 with TemporaryDirectory(dir=filtered.parent, prefix=".coco-") as temp_dir:
@@ -56,6 +55,3 @@ with TemporaryDirectory(dir=filtered.parent, prefix=".coco-") as temp_dir:
             raise
 
 print(f"saved {len(images)} photos and matching annotations to {filtered}")
-for image in Random(0).sample(images, min(10, len(images))):  # preview the same pilot photos each run
-    caption = min(captions.imgToAnns[image["id"]], key=lambda ann: ann["id"])  # preview the caption with the lowest id
-    print(filtered / "val2017" / image["file_name"], caption["caption"], sep=" | ")
