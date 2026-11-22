@@ -1,12 +1,13 @@
+# Local datasets, run outputs, and model weights
 /data/
 /outputs/
-*.png
-*.jpg
 *.safetensors
 *.ckpt
+
+# Local Python environment and cache
+/.venv/
 .env
 __pycache__/
-*.egg-info/
-.ipynb_checkpoints/
+
+# macOS metadata
 .DS_Store
-.venv/ # never upload the environment folder

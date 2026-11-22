@@ -6,10 +6,65 @@ using reconstruction error at three depths: VAE, one-step, full ODE inversion.
 ## Setup
     python3 -m venv .venv
     source .venv/bin/activate
-    pip install -r requirements.txt
-    pip install -e .
+    .venv/bin/python -m pip install -r requirements.txt
 
-## Pipeline
-1. `scripts/01_prepare_real.py`: filter COCO (no people), crop to 512x512, write metadata
-2. `scripts/02_generate_full.py`: fully synthetic images
-3. `scripts/03_generate_half.py`: half fakes (real object kept, background regenerated)
+## Download and filter COCO
+
+Run both steps from the project root after completing setup.
+
+### 1. Download and extract COCO
+
+Skip this step if COCO is already extracted into `data/raw/coco/`. The download
+requires `curl`, `unzip`, and `shasum`.
+
+```bash
+bash scripts/download_coco.sh
+```
+
+The download is about 1.1 GB across two ZIP files.
+
+- `val2017.zip` contains the 5,000 COCO 2017 validation photos.
+- `annotations_trainval2017.zip` contains labels and captions for training and validation. We extract two files.
+  - `captions_val2017.json` contains descriptions of each photo for use as prompts.
+  - `instances_val2017.json` contains object labels used to filter photos tagged `person`.
+
+The script verifies the ZIPs and extracts the required files into `data/raw/coco/`.
+Reruns reuse verified ZIPs and refresh the extracted files.
+
+### 2. Filter the photos and annotations
+
+```bash
+.venv/bin/python scripts/01_prepare_real.py
+```
+
+The script keeps photos with at least one caption and no COCO `person` annotation.
+It writes the filtered dataset and prints 10 photo paths and captions for the pilot.
+
+```text
+data/filtered/coco/
+├── val2017/                           # filtered JPG photos
+└── annotations/
+    ├── captions_val2017.json          # all captions for the kept photos
+    └── instances_val2017.json         # object annotations for the kept photos
+```
+
+### Why we chose `val2017`
+
+The COCO 2017 validation split has 5,000 photos before filtering. Its public
+object annotations let us exclude photos with a `person` label, and its captions
+give us a shared prompt for SD3.5 and FLUX for each selected photo. The validation
+split gives us a pool for both the 10-photo pilot and a separate final evaluation
+with different COCO image IDs, while keeping the download small enough for each
+teammate to run locally. [Official COCO downloads](https://cocodataset.org/#download)
+
+## Planned pipeline
+
+Keep runnable Python files in `scripts/` and shared experiment settings in
+[`base.yaml`](base.yaml).
+
+1. Prepare COCO photos with no `person` annotation and record the selected captions in the metadata.
+2. Generate images with SD3.5 and FLUX using the same captions, then prepare all images at the configured resolution.
+3. Reconstruct the prepared images with both models and report AUROC and runtime per image.
+
+See the [Experiment Guide](Experiment%20Guide.md) for the Part 1 protocol.
+The follow-up localization work will use images with real objects and regenerated backgrounds.
