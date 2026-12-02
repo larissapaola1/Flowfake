@@ -1,6 +1,5 @@
 # Local datasets, run outputs, and model weights
 /data/
-/outputs/
 *.safetensors
 *.ckpt
 
@@ -11,3 +10,4 @@ __pycache__/
 
 # macOS metadata
 .DS_Store
+Paola_Flux_README.md
