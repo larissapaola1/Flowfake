@@ -1,0 +1,2215 @@
+{
+  "flux_generation": {
+    "size": 512,
+    "models": {
+      "flux": {
+        "id": "/scratch/hernap/FLUX.1-dev",
+        "steps": 50,
+        "cfg": 3.5
+      }
+    },
+    "cpu_offload": true
+  },
+  "samples": [
+    {
+      "image_id": 802,
+      "caption": "A kitchen with a refrigerator, stove and oven with cabinets.",
+      "images": {
+        "real": "real/000000000802.jpg",
+        "sd35": "sd35/000000000802.png",
+        "flux": "flux/000000000802.png"
+      },
+      "flux_seed": 802,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 1503,
+      "caption": "A computer on a desk next to a laptop.",
+      "images": {
+        "real": "real/000000001503.jpg",
+        "sd35": "sd35/000000001503.png",
+        "flux": "flux/000000001503.png"
+      },
+      "flux_seed": 1503,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 11760,
+      "caption": "A group of zebras walking away from trees.",
+      "images": {
+        "real": "real/000000011760.jpg",
+        "sd35": "sd35/000000011760.png",
+        "flux": "flux/000000011760.png"
+      },
+      "flux_seed": 11760,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 13004,
+      "caption": "a banana is laying on a small plate",
+      "images": {
+        "real": "real/000000013004.jpg",
+        "sd35": "sd35/000000013004.png",
+        "flux": "flux/000000013004.png"
+      },
+      "flux_seed": 13004,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 14007,
+      "caption": "A cat stands on top of a blue electric device.",
+      "images": {
+        "real": "real/000000014007.jpg",
+        "sd35": "sd35/000000014007.png",
+        "flux": "flux/000000014007.png"
+      },
+      "flux_seed": 14007,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 15338,
+      "caption": "A yellow bus is on a street near a black guard rail.",
+      "images": {
+        "real": "real/000000015338.jpg",
+        "sd35": "sd35/000000015338.png",
+        "flux": "flux/000000015338.png"
+      },
+      "flux_seed": 15338,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 20107,
+      "caption": "The fire hydrant has some writing on its side.",
+      "images": {
+        "real": "real/000000020107.jpg",
+        "sd35": "sd35/000000020107.png",
+        "flux": "flux/000000020107.png"
+      },
+      "flux_seed": 20107,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 22192,
+      "caption": "A dog is sitting on an unmade bed with pillows.",
+      "images": {
+        "real": "real/000000022192.jpg",
+        "sd35": "sd35/000000022192.png",
+        "flux": "flux/000000022192.png"
+      },
+      "flux_seed": 22192,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 24919,
+      "caption": "A herd of elephants standing on top of a field.",
+      "images": {
+        "real": "real/000000024919.jpg",
+        "sd35": "sd35/000000024919.png",
+        "flux": "flux/000000024919.png"
+      },
+      "flux_seed": 24919,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 30785,
+      "caption": "A plate filled with a bowl of vegetables and two slices of bread with a spread on them.",
+      "images": {
+        "real": "real/000000030785.jpg",
+        "sd35": "sd35/000000030785.png",
+        "flux": "flux/000000030785.png"
+      },
+      "flux_seed": 30785,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 32285,
+      "caption": "A white toilet sitting next to a toilet paper roller.",
+      "images": {
+        "real": "real/000000032285.jpg",
+        "sd35": "sd35/000000032285.png",
+        "flux": "flux/000000032285.png"
+      },
+      "flux_seed": 32285,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 36678,
+      "caption": "The Big Ben clock tower towering over the city of London.",
+      "images": {
+        "real": "real/000000036678.jpg",
+        "sd35": "sd35/000000036678.png",
+        "flux": "flux/000000036678.png"
+      },
+      "flux_seed": 36678,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 39670,
+      "caption": "A train traveling through rural countryside lined with trees.",
+      "images": {
+        "real": "real/000000039670.jpg",
+        "sd35": "sd35/000000039670.png",
+        "flux": "flux/000000039670.png"
+      },
+      "flux_seed": 39670,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 40471,
+      "caption": "An older picture of a large kitchen with white appliances.",
+      "images": {
+        "real": "real/000000040471.jpg",
+        "sd35": "sd35/000000040471.png",
+        "flux": "flux/000000040471.png"
+      },
+      "flux_seed": 40471,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 41872,
+      "caption": "A bedroom with built in television and open fireplace",
+      "images": {
+        "real": "real/000000041872.jpg",
+        "sd35": "sd35/000000041872.png",
+        "flux": "flux/000000041872.png"
+      },
+      "flux_seed": 41872,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 47010,
+      "caption": "A pond of water with three giraffe walking in the dirt.",
+      "images": {
+        "real": "real/000000047010.jpg",
+        "sd35": "sd35/000000047010.png",
+        "flux": "flux/000000047010.png"
+      },
+      "flux_seed": 47010,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 47769,
+      "caption": "a black table and stools sitting next to two windows with shutters",
+      "images": {
+        "real": "real/000000047769.jpg",
+        "sd35": "sd35/000000047769.png",
+        "flux": "flux/000000047769.png"
+      },
+      "flux_seed": 47769,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 49761,
+      "caption": "A herd of cattle and zebra standing next to each other on a  field.",
+      "images": {
+        "real": "real/000000049761.jpg",
+        "sd35": "sd35/000000049761.png",
+        "flux": "flux/000000049761.png"
+      },
+      "flux_seed": 49761,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 61171,
+      "caption": "A herd of black and white cows eating dry grass.",
+      "images": {
+        "real": "real/000000061171.jpg",
+        "sd35": "sd35/000000061171.png",
+        "flux": "flux/000000061171.png"
+      },
+      "flux_seed": 61171,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 65485,
+      "caption": "A dog driving an SUV in an open grass covered field.",
+      "images": {
+        "real": "real/000000065485.jpg",
+        "sd35": "sd35/000000065485.png",
+        "flux": "flux/000000065485.png"
+      },
+      "flux_seed": 65485,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 66635,
+      "caption": "A desk area with a computer monitor, keyboard and mouse.",
+      "images": {
+        "real": "real/000000066635.jpg",
+        "sd35": "sd35/000000066635.png",
+        "flux": "flux/000000066635.png"
+      },
+      "flux_seed": 66635,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 66817,
+      "caption": "A white plate topped with meat veggies and rice with sauce.",
+      "images": {
+        "real": "real/000000066817.jpg",
+        "sd35": "sd35/000000066817.png",
+        "flux": "flux/000000066817.png"
+      },
+      "flux_seed": 66817,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 66926,
+      "caption": "Several rows of donuts sitting on a table.",
+      "images": {
+        "real": "real/000000066926.jpg",
+        "sd35": "sd35/000000066926.png",
+        "flux": "flux/000000066926.png"
+      },
+      "flux_seed": 66926,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 76731,
+      "caption": "A pen is sitting on top of a laptop.",
+      "images": {
+        "real": "real/000000076731.jpg",
+        "sd35": "sd35/000000076731.png",
+        "flux": "flux/000000076731.png"
+      },
+      "flux_seed": 76731,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 78266,
+      "caption": "Kitchen utensils and appliances have been left unattended",
+      "images": {
+        "real": "real/000000078266.jpg",
+        "sd35": "sd35/000000078266.png",
+        "flux": "flux/000000078266.png"
+      },
+      "flux_seed": 78266,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 79408,
+      "caption": "A red stop sign sitting next to a forest.",
+      "images": {
+        "real": "real/000000079408.jpg",
+        "sd35": "sd35/000000079408.png",
+        "flux": "flux/000000079408.png"
+      },
+      "flux_seed": 79408,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 80949,
+      "caption": "A KITTEN NAPPING ON THE KEYBOARD OF A LAPTOP.",
+      "images": {
+        "real": "real/000000080949.jpg",
+        "sd35": "sd35/000000080949.png",
+        "flux": "flux/000000080949.png"
+      },
+      "flux_seed": 80949,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 81061,
+      "caption": "A couch sitting on top of a field of grass.",
+      "images": {
+        "real": "real/000000081061.jpg",
+        "sd35": "sd35/000000081061.png",
+        "flux": "flux/000000081061.png"
+      },
+      "flux_seed": 81061,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 88218,
+      "caption": "Signs proclaim the famous Haight Ashbury intersection and district.",
+      "images": {
+        "real": "real/000000088218.jpg",
+        "sd35": "sd35/000000088218.png",
+        "flux": "flux/000000088218.png"
+      },
+      "flux_seed": 88218,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 88462,
+      "caption": "A large yellow school bus stopping on a road.",
+      "images": {
+        "real": "real/000000088462.jpg",
+        "sd35": "sd35/000000088462.png",
+        "flux": "flux/000000088462.png"
+      },
+      "flux_seed": 88462,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 89045,
+      "caption": "a living room with a couch and piano",
+      "images": {
+        "real": "real/000000089045.jpg",
+        "sd35": "sd35/000000089045.png",
+        "flux": "flux/000000089045.png"
+      },
+      "flux_seed": 89045,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 89271,
+      "caption": "A cat wearing a hat while resting it's paws on top of a chair.",
+      "images": {
+        "real": "real/000000089271.jpg",
+        "sd35": "sd35/000000089271.png",
+        "flux": "flux/000000089271.png"
+      },
+      "flux_seed": 89271,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 90108,
+      "caption": "A white bathroom sink sitting under a bathroom window.",
+      "images": {
+        "real": "real/000000090108.jpg",
+        "sd35": "sd35/000000090108.png",
+        "flux": "flux/000000090108.png"
+      },
+      "flux_seed": 90108,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 98261,
+      "caption": "Two brown and black birds staring on a curved wire.",
+      "images": {
+        "real": "real/000000098261.jpg",
+        "sd35": "sd35/000000098261.png",
+        "flux": "flux/000000098261.png"
+      },
+      "flux_seed": 98261,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 99428,
+      "caption": "A stack of different electronics devices on a table.",
+      "images": {
+        "real": "real/000000099428.jpg",
+        "sd35": "sd35/000000099428.png",
+        "flux": "flux/000000099428.png"
+      },
+      "flux_seed": 99428,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 100274,
+      "caption": "A long train traveling through a train yard.",
+      "images": {
+        "real": "real/000000100274.jpg",
+        "sd35": "sd35/000000100274.png",
+        "flux": "flux/000000100274.png"
+      },
+      "flux_seed": 100274,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 100283,
+      "caption": "A stop sign on the corner in front of a row of stores.",
+      "images": {
+        "real": "real/000000100283.jpg",
+        "sd35": "sd35/000000100283.png",
+        "flux": "flux/000000100283.png"
+      },
+      "flux_seed": 100283,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 101787,
+      "caption": "An airplane flies high above in the sky with telephone lines in the picture as well.",
+      "images": {
+        "real": "real/000000101787.jpg",
+        "sd35": "sd35/000000101787.png",
+        "flux": "flux/000000101787.png"
+      },
+      "flux_seed": 101787,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 104198,
+      "caption": "A sign is next to an ornate white gazebo.",
+      "images": {
+        "real": "real/000000104198.jpg",
+        "sd35": "sd35/000000104198.png",
+        "flux": "flux/000000104198.png"
+      },
+      "flux_seed": 104198,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 106281,
+      "caption": "Two trains passing each other on seperate tacks.",
+      "images": {
+        "real": "real/000000106281.jpg",
+        "sd35": "sd35/000000106281.png",
+        "flux": "flux/000000106281.png"
+      },
+      "flux_seed": 106281,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 108440,
+      "caption": "A train that is on a rail over a bridge.",
+      "images": {
+        "real": "real/000000108440.jpg",
+        "sd35": "sd35/000000108440.png",
+        "flux": "flux/000000108440.png"
+      },
+      "flux_seed": 108440,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 108864,
+      "caption": "Two elephants cross tusks in confrontation in a field",
+      "images": {
+        "real": "real/000000108864.jpg",
+        "sd35": "sd35/000000108864.png",
+        "flux": "flux/000000108864.png"
+      },
+      "flux_seed": 108864,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 109441,
+      "caption": "A square reflective glass building sitting next to a street light.",
+      "images": {
+        "real": "real/000000109441.jpg",
+        "sd35": "sd35/000000109441.png",
+        "flux": "flux/000000109441.png"
+      },
+      "flux_seed": 109441,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 116825,
+      "caption": "A cat leans over a desk and paws at an army knife.",
+      "images": {
+        "real": "real/000000116825.jpg",
+        "sd35": "sd35/000000116825.png",
+        "flux": "flux/000000116825.png"
+      },
+      "flux_seed": 116825,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 124659,
+      "caption": "A living room with a large green couch and office desk.",
+      "images": {
+        "real": "real/000000124659.jpg",
+        "sd35": "sd35/000000124659.png",
+        "flux": "flux/000000124659.png"
+      },
+      "flux_seed": 124659,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 125072,
+      "caption": "Cattle grazing on grass near a lake surrounded by mountain..",
+      "images": {
+        "real": "real/000000125072.jpg",
+        "sd35": "sd35/000000125072.png",
+        "flux": "flux/000000125072.png"
+      },
+      "flux_seed": 125072,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 125778,
+      "caption": "A living room with dark colored furniture and a fire place.",
+      "images": {
+        "real": "real/000000125778.jpg",
+        "sd35": "sd35/000000125778.png",
+        "flux": "flux/000000125778.png"
+      },
+      "flux_seed": 125778,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 125806,
+      "caption": "Two black cows facing each other with woods behind them.",
+      "images": {
+        "real": "real/000000125806.jpg",
+        "sd35": "sd35/000000125806.png",
+        "flux": "flux/000000125806.png"
+      },
+      "flux_seed": 125806,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 127624,
+      "caption": "A train next to a train station with city in background.",
+      "images": {
+        "real": "real/000000127624.jpg",
+        "sd35": "sd35/000000127624.png",
+        "flux": "flux/000000127624.png"
+      },
+      "flux_seed": 127624,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 131379,
+      "caption": "The browned cracked crust of a baked berry pie.",
+      "images": {
+        "real": "real/000000131379.jpg",
+        "sd35": "sd35/000000131379.png",
+        "flux": "flux/000000131379.png"
+      },
+      "flux_seed": 131379,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 131431,
+      "caption": "A large building with a clock on the front of it",
+      "images": {
+        "real": "real/000000131431.jpg",
+        "sd35": "sd35/000000131431.png",
+        "flux": "flux/000000131431.png"
+      },
+      "flux_seed": 131431,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 132116,
+      "caption": "The two bowls have a salad in them.",
+      "images": {
+        "real": "real/000000132116.jpg",
+        "sd35": "sd35/000000132116.png",
+        "flux": "flux/000000132116.png"
+      },
+      "flux_seed": 132116,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 136772,
+      "caption": "a small bowl of fruit on a table",
+      "images": {
+        "real": "real/000000136772.jpg",
+        "sd35": "sd35/000000136772.png",
+        "flux": "flux/000000136772.png"
+      },
+      "flux_seed": 136772,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 139260,
+      "caption": "There is a banana split with whipped cream and a cherry.",
+      "images": {
+        "real": "real/000000139260.jpg",
+        "sd35": "sd35/000000139260.png",
+        "flux": "flux/000000139260.png"
+      },
+      "flux_seed": 139260,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 141597,
+      "caption": "A large cargo van parked in front of a smart car.",
+      "images": {
+        "real": "real/000000141597.jpg",
+        "sd35": "sd35/000000141597.png",
+        "flux": "flux/000000141597.png"
+      },
+      "flux_seed": 141597,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 148730,
+      "caption": "a boat is sitting next to a dock",
+      "images": {
+        "real": "real/000000148730.jpg",
+        "sd35": "sd35/000000148730.png",
+        "flux": "flux/000000148730.png"
+      },
+      "flux_seed": 148730,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 148957,
+      "caption": "A box contains six donuts with varying types of glazes and toppings.",
+      "images": {
+        "real": "real/000000148957.jpg",
+        "sd35": "sd35/000000148957.png",
+        "flux": "flux/000000148957.png"
+      },
+      "flux_seed": 148957,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 152870,
+      "caption": "A giraffe standing on a grass covered field.",
+      "images": {
+        "real": "real/000000152870.jpg",
+        "sd35": "sd35/000000152870.png",
+        "flux": "flux/000000152870.png"
+      },
+      "flux_seed": 152870,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 155179,
+      "caption": "an upclose photo of a cake with chocolate pieces",
+      "images": {
+        "real": "real/000000155179.jpg",
+        "sd35": "sd35/000000155179.png",
+        "flux": "flux/000000155179.png"
+      },
+      "flux_seed": 155179,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 155443,
+      "caption": "A train pulling into the station in a city.",
+      "images": {
+        "real": "real/000000155443.jpg",
+        "sd35": "sd35/000000155443.png",
+        "flux": "flux/000000155443.png"
+      },
+      "flux_seed": 155443,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 157807,
+      "caption": "a cat that is standing on a toilet and next to a sink",
+      "images": {
+        "real": "real/000000157807.jpg",
+        "sd35": "sd35/000000157807.png",
+        "flux": "flux/000000157807.png"
+      },
+      "flux_seed": 157807,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 163155,
+      "caption": "A cat crouched over sitting by a brick wall.",
+      "images": {
+        "real": "real/000000163155.jpg",
+        "sd35": "sd35/000000163155.png",
+        "flux": "flux/000000163155.png"
+      },
+      "flux_seed": 163155,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 166426,
+      "caption": "Beef and vegetables on a plate sitting on a table.",
+      "images": {
+        "real": "real/000000166426.jpg",
+        "sd35": "sd35/000000166426.png",
+        "flux": "flux/000000166426.png"
+      },
+      "flux_seed": 166426,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 167159,
+      "caption": "a doll with a bonnet and a book on a pillow",
+      "images": {
+        "real": "real/000000167159.jpg",
+        "sd35": "sd35/000000167159.png",
+        "flux": "flux/000000167159.png"
+      },
+      "flux_seed": 167159,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 168593,
+      "caption": "There are two refrigerators in this dirty, rundown kitchen.",
+      "images": {
+        "real": "real/000000168593.jpg",
+        "sd35": "sd35/000000168593.png",
+        "flux": "flux/000000168593.png"
+      },
+      "flux_seed": 168593,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 175387,
+      "caption": "Bathroom stall with green door in commercial business.",
+      "images": {
+        "real": "real/000000175387.jpg",
+        "sd35": "sd35/000000175387.png",
+        "flux": "flux/000000175387.png"
+      },
+      "flux_seed": 175387,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 176446,
+      "caption": "A yellow not book sitting on top of a desk next to a laptop.",
+      "images": {
+        "real": "real/000000176446.jpg",
+        "sd35": "sd35/000000176446.png",
+        "flux": "flux/000000176446.png"
+      },
+      "flux_seed": 176446,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 180296,
+      "caption": "a  doll sitting on top of an open suitcase",
+      "images": {
+        "real": "real/000000180296.jpg",
+        "sd35": "sd35/000000180296.png",
+        "flux": "flux/000000180296.png"
+      },
+      "flux_seed": 180296,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 185802,
+      "caption": "A banana in a little chair near a window.",
+      "images": {
+        "real": "real/000000185802.jpg",
+        "sd35": "sd35/000000185802.png",
+        "flux": "flux/000000185802.png"
+      },
+      "flux_seed": 185802,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 188906,
+      "caption": "A dessert dish includes sprigs for garnish on this banana dish.",
+      "images": {
+        "real": "real/000000188906.jpg",
+        "sd35": "sd35/000000188906.png",
+        "flux": "flux/000000188906.png"
+      },
+      "flux_seed": 188906,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 189310,
+      "caption": "A living area with a red couch, mirror, window and painting.",
+      "images": {
+        "real": "real/000000189310.jpg",
+        "sd35": "sd35/000000189310.png",
+        "flux": "flux/000000189310.png"
+      },
+      "flux_seed": 189310,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 190236,
+      "caption": "An office cubicle with four different types of computers.",
+      "images": {
+        "real": "real/000000190236.jpg",
+        "sd35": "sd35/000000190236.png",
+        "flux": "flux/000000190236.png"
+      },
+      "flux_seed": 190236,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 192904,
+      "caption": "The tray on the bed has a pastry and two mugs on it.",
+      "images": {
+        "real": "real/000000192904.jpg",
+        "sd35": "sd35/000000192904.png",
+        "flux": "flux/000000192904.png"
+      },
+      "flux_seed": 192904,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 194216,
+      "caption": "An outdoor area with a large bear and two smaller bears facing the wooded tree area.",
+      "images": {
+        "real": "real/000000194216.jpg",
+        "sd35": "sd35/000000194216.png",
+        "flux": "flux/000000194216.png"
+      },
+      "flux_seed": 194216,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 194832,
+      "caption": "A television screen is displayed in an empty bus.",
+      "images": {
+        "real": "real/000000194832.jpg",
+        "sd35": "sd35/000000194832.png",
+        "flux": "flux/000000194832.png"
+      },
+      "flux_seed": 194832,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 195165,
+      "caption": "A bathroom with a lot of items near the sink and counter.",
+      "images": {
+        "real": "real/000000195165.jpg",
+        "sd35": "sd35/000000195165.png",
+        "flux": "flux/000000195165.png"
+      },
+      "flux_seed": 195165,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 196754,
+      "caption": "There is a stop sign outside of a bus window.",
+      "images": {
+        "real": "real/000000196754.jpg",
+        "sd35": "sd35/000000196754.png",
+        "flux": "flux/000000196754.png"
+      },
+      "flux_seed": 196754,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 198960,
+      "caption": "A group of sheep standing next to each other on a field.",
+      "images": {
+        "real": "real/000000198960.jpg",
+        "sd35": "sd35/000000198960.png",
+        "flux": "flux/000000198960.png"
+      },
+      "flux_seed": 198960,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 205542,
+      "caption": "A teddy bear is placed on a metallic sculpture.",
+      "images": {
+        "real": "real/000000205542.jpg",
+        "sd35": "sd35/000000205542.png",
+        "flux": "flux/000000205542.png"
+      },
+      "flux_seed": 205542,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 209613,
+      "caption": "Three look alike dogs are herding sheep into a pile.",
+      "images": {
+        "real": "real/000000209613.jpg",
+        "sd35": "sd35/000000209613.png",
+        "flux": "flux/000000209613.png"
+      },
+      "flux_seed": 209613,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 209747,
+      "caption": "A gray and white kitten sitting in a bathroom sink.",
+      "images": {
+        "real": "real/000000209747.jpg",
+        "sd35": "sd35/000000209747.png",
+        "flux": "flux/000000209747.png"
+      },
+      "flux_seed": 209747,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 210502,
+      "caption": "Part of train car with a door to the rear connected to the car behind it",
+      "images": {
+        "real": "real/000000210502.jpg",
+        "sd35": "sd35/000000210502.png",
+        "flux": "flux/000000210502.png"
+      },
+      "flux_seed": 210502,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 217060,
+      "caption": "The airplane is flying near a cloud in the sky.",
+      "images": {
+        "real": "real/000000217060.jpg",
+        "sd35": "sd35/000000217060.png",
+        "flux": "flux/000000217060.png"
+      },
+      "flux_seed": 217060,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 221281,
+      "caption": "A group of giraffes walking in the sand.",
+      "images": {
+        "real": "real/000000221281.jpg",
+        "sd35": "sd35/000000221281.png",
+        "flux": "flux/000000221281.png"
+      },
+      "flux_seed": 221281,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 223090,
+      "caption": "A white plate topped with dicked up lettuce next to carrots.",
+      "images": {
+        "real": "real/000000223090.jpg",
+        "sd35": "sd35/000000223090.png",
+        "flux": "flux/000000223090.png"
+      },
+      "flux_seed": 223090,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 223789,
+      "caption": "a rome with rose flowers and a sink",
+      "images": {
+        "real": "real/000000223789.jpg",
+        "sd35": "sd35/000000223789.png",
+        "flux": "flux/000000223789.png"
+      },
+      "flux_seed": 223789,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 225757,
+      "caption": "A desk with multiple computers and cell phones.",
+      "images": {
+        "real": "real/000000225757.jpg",
+        "sd35": "sd35/000000225757.png",
+        "flux": "flux/000000225757.png"
+      },
+      "flux_seed": 225757,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 225946,
+      "caption": "A train traveling through the countryside next to a dirt road.",
+      "images": {
+        "real": "real/000000225946.jpg",
+        "sd35": "sd35/000000225946.png",
+        "flux": "flux/000000225946.png"
+      },
+      "flux_seed": 225946,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 226171,
+      "caption": "A computer monitor sitting above a computer keyboard.",
+      "images": {
+        "real": "real/000000226171.jpg",
+        "sd35": "sd35/000000226171.png",
+        "flux": "flux/000000226171.png"
+      },
+      "flux_seed": 226171,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 227187,
+      "caption": "a table that has some bananas on it",
+      "images": {
+        "real": "real/000000227187.jpg",
+        "sd35": "sd35/000000227187.png",
+        "flux": "flux/000000227187.png"
+      },
+      "flux_seed": 227187,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 236730,
+      "caption": "A zebra staring blankly near a watering hole.",
+      "images": {
+        "real": "real/000000236730.jpg",
+        "sd35": "sd35/000000236730.png",
+        "flux": "flux/000000236730.png"
+      },
+      "flux_seed": 236730,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 239627,
+      "caption": "A white kitchen sink filled with dishes and eating utensils.",
+      "images": {
+        "real": "real/000000239627.jpg",
+        "sd35": "sd35/000000239627.png",
+        "flux": "flux/000000239627.png"
+      },
+      "flux_seed": 239627,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 240767,
+      "caption": "A red brick building with a street sign sitting outside of it.",
+      "images": {
+        "real": "real/000000240767.jpg",
+        "sd35": "sd35/000000240767.png",
+        "flux": "flux/000000240767.png"
+      },
+      "flux_seed": 240767,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 241319,
+      "caption": "A bathroom sink with two toothbrushes facing each other.",
+      "images": {
+        "real": "real/000000241319.jpg",
+        "sd35": "sd35/000000241319.png",
+        "flux": "flux/000000241319.png"
+      },
+      "flux_seed": 241319,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 243344,
+      "caption": "Awake cat near ceiling on a closed refrigerator",
+      "images": {
+        "real": "real/000000243344.jpg",
+        "sd35": "sd35/000000243344.png",
+        "flux": "flux/000000243344.png"
+      },
+      "flux_seed": 243344,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 244181,
+      "caption": "A plate holding a sandwich on a blue mat.",
+      "images": {
+        "real": "real/000000244181.jpg",
+        "sd35": "sd35/000000244181.png",
+        "flux": "flux/000000244181.png"
+      },
+      "flux_seed": 244181,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 245102,
+      "caption": "A bright red light that is on the side of a snow covered street.",
+      "images": {
+        "real": "real/000000245102.jpg",
+        "sd35": "sd35/000000245102.png",
+        "flux": "flux/000000245102.png"
+      },
+      "flux_seed": 245102,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 253002,
+      "caption": "Closeup of a logo on a blue and red bus.",
+      "images": {
+        "real": "real/000000253002.jpg",
+        "sd35": "sd35/000000253002.png",
+        "flux": "flux/000000253002.png"
+      },
+      "flux_seed": 253002,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 253433,
+      "caption": "a little teddy bear dressed in some BDSM gear and chains",
+      "images": {
+        "real": "real/000000253433.jpg",
+        "sd35": "sd35/000000253433.png",
+        "flux": "flux/000000253433.png"
+      },
+      "flux_seed": 253433,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 263796,
+      "caption": "A red toilet in a very small bathroom.",
+      "images": {
+        "real": "real/000000263796.jpg",
+        "sd35": "sd35/000000263796.png",
+        "flux": "flux/000000263796.png"
+      },
+      "flux_seed": 263796,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 265108,
+      "caption": "A blue piece of luggage sitting up against the side of a building.",
+      "images": {
+        "real": "real/000000265108.jpg",
+        "sd35": "sd35/000000265108.png",
+        "flux": "flux/000000265108.png"
+      },
+      "flux_seed": 265108,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 265518,
+      "caption": "A white and black plate topped with food next to a cup of coffee.",
+      "images": {
+        "real": "real/000000265518.jpg",
+        "sd35": "sd35/000000265518.png",
+        "flux": "flux/000000265518.png"
+      },
+      "flux_seed": 265518,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 266082,
+      "caption": "A red fire hydrant in front of a skyscraper",
+      "images": {
+        "real": "real/000000266082.jpg",
+        "sd35": "sd35/000000266082.png",
+        "flux": "flux/000000266082.png"
+      },
+      "flux_seed": 266082,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 277689,
+      "caption": "Lavishly decorated cake and empty drinking glasses await their tropical guests",
+      "images": {
+        "real": "real/000000277689.jpg",
+        "sd35": "sd35/000000277689.png",
+        "flux": "flux/000000277689.png"
+      },
+      "flux_seed": 277689,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 283070,
+      "caption": "some oranges that are sitting on some wood",
+      "images": {
+        "real": "real/000000283070.jpg",
+        "sd35": "sd35/000000283070.png",
+        "flux": "flux/000000283070.png"
+      },
+      "flux_seed": 283070,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 283113,
+      "caption": "A couple of hot dogs on a paper plate.",
+      "images": {
+        "real": "real/000000283113.jpg",
+        "sd35": "sd35/000000283113.png",
+        "flux": "flux/000000283113.png"
+      },
+      "flux_seed": 283113,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 287959,
+      "caption": "a sandwich that has something green and red in it",
+      "images": {
+        "real": "real/000000287959.jpg",
+        "sd35": "sd35/000000287959.png",
+        "flux": "flux/000000287959.png"
+      },
+      "flux_seed": 287959,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 288882,
+      "caption": "Two large giraffes inside a fenced area interact with one another",
+      "images": {
+        "real": "real/000000288882.jpg",
+        "sd35": "sd35/000000288882.png",
+        "flux": "flux/000000288882.png"
+      },
+      "flux_seed": 288882,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 293474,
+      "caption": "a yellow and black fire hydrant on the sidewalk",
+      "images": {
+        "real": "real/000000293474.jpg",
+        "sd35": "sd35/000000293474.png",
+        "flux": "flux/000000293474.png"
+      },
+      "flux_seed": 293474,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 293804,
+      "caption": "A living room with a fire place and furniture.",
+      "images": {
+        "real": "real/000000293804.jpg",
+        "sd35": "sd35/000000293804.png",
+        "flux": "flux/000000293804.png"
+      },
+      "flux_seed": 293804,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 296634,
+      "caption": "Three white bowls of food that include soup and vegetables.",
+      "images": {
+        "real": "real/000000296634.jpg",
+        "sd35": "sd35/000000296634.png",
+        "flux": "flux/000000296634.png"
+      },
+      "flux_seed": 296634,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 297343,
+      "caption": "A stop sign has been placed upside-down in the grass beside a building.",
+      "images": {
+        "real": "real/000000297343.jpg",
+        "sd35": "sd35/000000297343.png",
+        "flux": "flux/000000297343.png"
+      },
+      "flux_seed": 297343,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 308466,
+      "caption": "A bathroom containing a toilet, sink and bathtub with shower, with no accessories.",
+      "images": {
+        "real": "real/000000308466.jpg",
+        "sd35": "sd35/000000308466.png",
+        "flux": "flux/000000308466.png"
+      },
+      "flux_seed": 308466,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 308476,
+      "caption": "A polar bear standing on a rock formation in an enclosure.",
+      "images": {
+        "real": "real/000000308476.jpg",
+        "sd35": "sd35/000000308476.png",
+        "flux": "flux/000000308476.png"
+      },
+      "flux_seed": 308476,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 310200,
+      "caption": "The dessert has been split into two halves on the plate.",
+      "images": {
+        "real": "real/000000310200.jpg",
+        "sd35": "sd35/000000310200.png",
+        "flux": "flux/000000310200.png"
+      },
+      "flux_seed": 310200,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 316015,
+      "caption": "A cat is sitting on a desk next to a computer.",
+      "images": {
+        "real": "real/000000316015.jpg",
+        "sd35": "sd35/000000316015.png",
+        "flux": "flux/000000316015.png"
+      },
+      "flux_seed": 316015,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 318238,
+      "caption": "two dachshunds and a cat sleep on a bed",
+      "images": {
+        "real": "real/000000318238.jpg",
+        "sd35": "sd35/000000318238.png",
+        "flux": "flux/000000318238.png"
+      },
+      "flux_seed": 318238,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 322895,
+      "caption": "A living room that has a bunch of different couches.",
+      "images": {
+        "real": "real/000000322895.jpg",
+        "sd35": "sd35/000000322895.png",
+        "flux": "flux/000000322895.png"
+      },
+      "flux_seed": 322895,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 323151,
+      "caption": "A pizza sitting on top of a white plate next to a glass of beer.",
+      "images": {
+        "real": "real/000000323151.jpg",
+        "sd35": "sd35/000000323151.png",
+        "flux": "flux/000000323151.png"
+      },
+      "flux_seed": 323151,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 326627,
+      "caption": "A building that has a rainbow above it.",
+      "images": {
+        "real": "real/000000326627.jpg",
+        "sd35": "sd35/000000326627.png",
+        "flux": "flux/000000326627.png"
+      },
+      "flux_seed": 326627,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 332455,
+      "caption": "a close up of a toilet with a pink seat and lid",
+      "images": {
+        "real": "real/000000332455.jpg",
+        "sd35": "sd35/000000332455.png",
+        "flux": "flux/000000332455.png"
+      },
+      "flux_seed": 332455,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 333772,
+      "caption": "The two cats are laying beside of the computer on the keyboard.",
+      "images": {
+        "real": "real/000000333772.jpg",
+        "sd35": "sd35/000000333772.png",
+        "flux": "flux/000000333772.png"
+      },
+      "flux_seed": 333772,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 338901,
+      "caption": "a brown white and black dog is laying on a gray couch",
+      "images": {
+        "real": "real/000000338901.jpg",
+        "sd35": "sd35/000000338901.png",
+        "flux": "flux/000000338901.png"
+      },
+      "flux_seed": 338901,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 342006,
+      "caption": "a castle and the big ben clocktower next to a river",
+      "images": {
+        "real": "real/000000342006.jpg",
+        "sd35": "sd35/000000342006.png",
+        "flux": "flux/000000342006.png"
+      },
+      "flux_seed": 342006,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 342295,
+      "caption": "A white toilet sitting next to a bath tub filled with paintings.",
+      "images": {
+        "real": "real/000000342295.jpg",
+        "sd35": "sd35/000000342295.png",
+        "flux": "flux/000000342295.png"
+      },
+      "flux_seed": 342295,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 344059,
+      "caption": "Two tall giraffes standing next to each other by trees.",
+      "images": {
+        "real": "real/000000344059.jpg",
+        "sd35": "sd35/000000344059.png",
+        "flux": "flux/000000344059.png"
+      },
+      "flux_seed": 344059,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 344621,
+      "caption": "A living room filled with furniture and  set of glass doors.",
+      "images": {
+        "real": "real/000000344621.jpg",
+        "sd35": "sd35/000000344621.png",
+        "flux": "flux/000000344621.png"
+      },
+      "flux_seed": 344621,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 344816,
+      "caption": "The train engine is followed by a line of open cars.",
+      "images": {
+        "real": "real/000000344816.jpg",
+        "sd35": "sd35/000000344816.png",
+        "flux": "flux/000000344816.png"
+      },
+      "flux_seed": 344816,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 350054,
+      "caption": "a cat sitting on a table next to a tv in a living room.",
+      "images": {
+        "real": "real/000000350054.jpg",
+        "sd35": "sd35/000000350054.png",
+        "flux": "flux/000000350054.png"
+      },
+      "flux_seed": 350054,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 357501,
+      "caption": "A gold colored pair of scissors cutting into a piece of bejeweled fabric with other bejeweled items in the background.",
+      "images": {
+        "real": "real/000000357501.jpg",
+        "sd35": "sd35/000000357501.png",
+        "flux": "flux/000000357501.png"
+      },
+      "flux_seed": 357501,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 359855,
+      "caption": "A broken suitcase is on the side of the road.",
+      "images": {
+        "real": "real/000000359855.jpg",
+        "sd35": "sd35/000000359855.png",
+        "flux": "flux/000000359855.png"
+      },
+      "flux_seed": 359855,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 361180,
+      "caption": "A brown bear walking with rocks in the background.",
+      "images": {
+        "real": "real/000000361180.jpg",
+        "sd35": "sd35/000000361180.png",
+        "flux": "flux/000000361180.png"
+      },
+      "flux_seed": 361180,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 365098,
+      "caption": "An empty boat in the water near a tree",
+      "images": {
+        "real": "real/000000365098.jpg",
+        "sd35": "sd35/000000365098.png",
+        "flux": "flux/000000365098.png"
+      },
+      "flux_seed": 365098,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 365207,
+      "caption": "rear view mirror reflection showing a dog in the back seat",
+      "images": {
+        "real": "real/000000365207.jpg",
+        "sd35": "sd35/000000365207.png",
+        "flux": "flux/000000365207.png"
+      },
+      "flux_seed": 365207,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 365766,
+      "caption": "A kitchen area with a stove, sink and microwave.",
+      "images": {
+        "real": "real/000000365766.jpg",
+        "sd35": "sd35/000000365766.png",
+        "flux": "flux/000000365766.png"
+      },
+      "flux_seed": 365766,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 366178,
+      "caption": "a road that has some snow all around it",
+      "images": {
+        "real": "real/000000366178.jpg",
+        "sd35": "sd35/000000366178.png",
+        "flux": "flux/000000366178.png"
+      },
+      "flux_seed": 366178,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 366611,
+      "caption": "A dog is chewing on a soccer ball.",
+      "images": {
+        "real": "real/000000366611.jpg",
+        "sd35": "sd35/000000366611.png",
+        "flux": "flux/000000366611.png"
+      },
+      "flux_seed": 366611,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 377670,
+      "caption": "Teddy bears are re-enacting soldiers on the beach with others looking on.",
+      "images": {
+        "real": "real/000000377670.jpg",
+        "sd35": "sd35/000000377670.png",
+        "flux": "flux/000000377670.png"
+      },
+      "flux_seed": 377670,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 379453,
+      "caption": "An Air Force jet flying in a deep blue sky.",
+      "images": {
+        "real": "real/000000379453.jpg",
+        "sd35": "sd35/000000379453.png",
+        "flux": "flux/000000379453.png"
+      },
+      "flux_seed": 379453,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 385997,
+      "caption": "A living room filled with furniture and a large window.",
+      "images": {
+        "real": "real/000000385997.jpg",
+        "sd35": "sd35/000000385997.png",
+        "flux": "flux/000000385997.png"
+      },
+      "flux_seed": 385997,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 394611,
+      "caption": "Two tall giraffes graze on bushes in an open field.",
+      "images": {
+        "real": "real/000000394611.jpg",
+        "sd35": "sd35/000000394611.png",
+        "flux": "flux/000000394611.png"
+      },
+      "flux_seed": 394611,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 395343,
+      "caption": "three vases with flowers inside on a table",
+      "images": {
+        "real": "real/000000395343.jpg",
+        "sd35": "sd35/000000395343.png",
+        "flux": "flux/000000395343.png"
+      },
+      "flux_seed": 395343,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 399560,
+      "caption": "a small kitten inside of a laptop on the floor",
+      "images": {
+        "real": "real/000000399560.jpg",
+        "sd35": "sd35/000000399560.png",
+        "flux": "flux/000000399560.png"
+      },
+      "flux_seed": 399560,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 400082,
+      "caption": "A hotdog, fries and a drink sit on a table beside a book.",
+      "images": {
+        "real": "real/000000400082.jpg",
+        "sd35": "sd35/000000400082.png",
+        "flux": "flux/000000400082.png"
+      },
+      "flux_seed": 400082,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 402992,
+      "caption": "Cattle lie in the grass to chew their cud.",
+      "images": {
+        "real": "real/000000402992.jpg",
+        "sd35": "sd35/000000402992.png",
+        "flux": "flux/000000402992.png"
+      },
+      "flux_seed": 402992,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 410428,
+      "caption": "A herd of sheep are grazing in a green field.",
+      "images": {
+        "real": "real/000000410428.jpg",
+        "sd35": "sd35/000000410428.png",
+        "flux": "flux/000000410428.png"
+      },
+      "flux_seed": 410428,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 414676,
+      "caption": "A very tall brick clock tower with a clock on each of it's sides.",
+      "images": {
+        "real": "real/000000414676.jpg",
+        "sd35": "sd35/000000414676.png",
+        "flux": "flux/000000414676.png"
+      },
+      "flux_seed": 414676,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 416758,
+      "caption": "A herd of black and white cattle standing on a lush green hillside.",
+      "images": {
+        "real": "real/000000416758.jpg",
+        "sd35": "sd35/000000416758.png",
+        "flux": "flux/000000416758.png"
+      },
+      "flux_seed": 416758,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 420230,
+      "caption": "An elephant is walking forward in a field.",
+      "images": {
+        "real": "real/000000420230.jpg",
+        "sd35": "sd35/000000420230.png",
+        "flux": "flux/000000420230.png"
+      },
+      "flux_seed": 420230,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 427649,
+      "caption": "A small white boat sits on some calm water under a snow capped mountain.",
+      "images": {
+        "real": "real/000000427649.jpg",
+        "sd35": "sd35/000000427649.png",
+        "flux": "flux/000000427649.png"
+      },
+      "flux_seed": 427649,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 431727,
+      "caption": "A pair of bears climb up in a tree.",
+      "images": {
+        "real": "real/000000431727.jpg",
+        "sd35": "sd35/000000431727.png",
+        "flux": "flux/000000431727.png"
+      },
+      "flux_seed": 431727,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 433192,
+      "caption": "A laptop that is sitting on a bed.",
+      "images": {
+        "real": "real/000000433192.jpg",
+        "sd35": "sd35/000000433192.png",
+        "flux": "flux/000000433192.png"
+      },
+      "flux_seed": 433192,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 434479,
+      "caption": "THERE IS PIZZA ON THE PLATE ON THE TABLE",
+      "images": {
+        "real": "real/000000434479.jpg",
+        "sd35": "sd35/000000434479.png",
+        "flux": "flux/000000434479.png"
+      },
+      "flux_seed": 434479,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 442661,
+      "caption": "a giraffe stares out of a glass window",
+      "images": {
+        "real": "real/000000442661.jpg",
+        "sd35": "sd35/000000442661.png",
+        "flux": "flux/000000442661.png"
+      },
+      "flux_seed": 442661,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 442993,
+      "caption": "A large clock tower towering over a city glowing brightly at night.",
+      "images": {
+        "real": "real/000000442993.jpg",
+        "sd35": "sd35/000000442993.png",
+        "flux": "flux/000000442993.png"
+      },
+      "flux_seed": 442993,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 451150,
+      "caption": "Half a dozen donuts are sitting in a box.",
+      "images": {
+        "real": "real/000000451150.jpg",
+        "sd35": "sd35/000000451150.png",
+        "flux": "flux/000000451150.png"
+      },
+      "flux_seed": 451150,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 452891,
+      "caption": "A white dog standing on top of a wooden bench.",
+      "images": {
+        "real": "real/000000452891.jpg",
+        "sd35": "sd35/000000452891.png",
+        "flux": "flux/000000452891.png"
+      },
+      "flux_seed": 452891,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 458702,
+      "caption": "A view of a street with some trees around it.",
+      "images": {
+        "real": "real/000000458702.jpg",
+        "sd35": "sd35/000000458702.png",
+        "flux": "flux/000000458702.png"
+      },
+      "flux_seed": 458702,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 458790,
+      "caption": "A view from the inside of a train from a side window.",
+      "images": {
+        "real": "real/000000458790.jpg",
+        "sd35": "sd35/000000458790.png",
+        "flux": "flux/000000458790.png"
+      },
+      "flux_seed": 458790,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 460494,
+      "caption": "Assorted meal sitting on a plate with a white glass of milk.",
+      "images": {
+        "real": "real/000000460494.jpg",
+        "sd35": "sd35/000000460494.png",
+        "flux": "flux/000000460494.png"
+      },
+      "flux_seed": 460494,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 463037,
+      "caption": "A plane site on a grassy country runway.",
+      "images": {
+        "real": "real/000000463037.jpg",
+        "sd35": "sd35/000000463037.png",
+        "flux": "flux/000000463037.png"
+      },
+      "flux_seed": 463037,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 463283,
+      "caption": "An alcoholic beverage with an orange slice in it.",
+      "images": {
+        "real": "real/000000463283.jpg",
+        "sd35": "sd35/000000463283.png",
+        "flux": "flux/000000463283.png"
+      },
+      "flux_seed": 463283,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 465585,
+      "caption": "An aluminum pan full of chopped broccoli and carrots.",
+      "images": {
+        "real": "real/000000465585.jpg",
+        "sd35": "sd35/000000465585.png",
+        "flux": "flux/000000465585.png"
+      },
+      "flux_seed": 465585,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 474881,
+      "caption": "Horned mountain goats enjoying green grass next to the snow",
+      "images": {
+        "real": "real/000000474881.jpg",
+        "sd35": "sd35/000000474881.png",
+        "flux": "flux/000000474881.png"
+      },
+      "flux_seed": 474881,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 484296,
+      "caption": "Two zebras in a forest between many trees.",
+      "images": {
+        "real": "real/000000484296.jpg",
+        "sd35": "sd35/000000484296.png",
+        "flux": "flux/000000484296.png"
+      },
+      "flux_seed": 484296,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 488075,
+      "caption": "The living room and kitchen of a home.",
+      "images": {
+        "real": "real/000000488075.jpg",
+        "sd35": "sd35/000000488075.png",
+        "flux": "flux/000000488075.png"
+      },
+      "flux_seed": 488075,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 489046,
+      "caption": "A bird sitting inside of a green bush outside",
+      "images": {
+        "real": "real/000000489046.jpg",
+        "sd35": "sd35/000000489046.png",
+        "flux": "flux/000000489046.png"
+      },
+      "flux_seed": 489046,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 490125,
+      "caption": "White birds are gathered around a water puddle.",
+      "images": {
+        "real": "real/000000490125.jpg",
+        "sd35": "sd35/000000490125.png",
+        "flux": "flux/000000490125.png"
+      },
+      "flux_seed": 490125,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 493613,
+      "caption": "A pair of shoes flips over a skateboard on a road.",
+      "images": {
+        "real": "real/000000493613.jpg",
+        "sd35": "sd35/000000493613.png",
+        "flux": "flux/000000493613.png"
+      },
+      "flux_seed": 493613,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 493799,
+      "caption": "A plate topped with vegetables, meat and fruit.",
+      "images": {
+        "real": "real/000000493799.jpg",
+        "sd35": "sd35/000000493799.png",
+        "flux": "flux/000000493799.png"
+      },
+      "flux_seed": 493799,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 494427,
+      "caption": "A laptop computer sitting on top of a wooden table.",
+      "images": {
+        "real": "real/000000494427.jpg",
+        "sd35": "sd35/000000494427.png",
+        "flux": "flux/000000494427.png"
+      },
+      "flux_seed": 494427,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 498463,
+      "caption": "A metallic refrigerator freezer sitting in a kitchen.",
+      "images": {
+        "real": "real/000000498463.jpg",
+        "sd35": "sd35/000000498463.png",
+        "flux": "flux/000000498463.png"
+      },
+      "flux_seed": 498463,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 500613,
+      "caption": "An old firetruck sits empty in a parking lot.",
+      "images": {
+        "real": "real/000000500613.jpg",
+        "sd35": "sd35/000000500613.png",
+        "flux": "flux/000000500613.png"
+      },
+      "flux_seed": 500613,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 504711,
+      "caption": "A fork rests on a plate next to a piece of cake.",
+      "images": {
+        "real": "real/000000504711.jpg",
+        "sd35": "sd35/000000504711.png",
+        "flux": "flux/000000504711.png"
+      },
+      "flux_seed": 504711,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 505565,
+      "caption": "The birds are standing on the grass and dirt.",
+      "images": {
+        "real": "real/000000505565.jpg",
+        "sd35": "sd35/000000505565.png",
+        "flux": "flux/000000505565.png"
+      },
+      "flux_seed": 505565,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 508602,
+      "caption": "Bird standing on car roof near covered pavilion.",
+      "images": {
+        "real": "real/000000508602.jpg",
+        "sd35": "sd35/000000508602.png",
+        "flux": "flux/000000508602.png"
+      },
+      "flux_seed": 508602,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 511453,
+      "caption": "A pizza with french fries on it on a table.",
+      "images": {
+        "real": "real/000000511453.jpg",
+        "sd35": "sd35/000000511453.png",
+        "flux": "flux/000000511453.png"
+      },
+      "flux_seed": 511453,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 512403,
+      "caption": "A vase of feathers on a shelf by some art.",
+      "images": {
+        "real": "real/000000512403.jpg",
+        "sd35": "sd35/000000512403.png",
+        "flux": "flux/000000512403.png"
+      },
+      "flux_seed": 512403,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 522751,
+      "caption": "A view of a stoplight by a street.",
+      "images": {
+        "real": "real/000000522751.jpg",
+        "sd35": "sd35/000000522751.png",
+        "flux": "flux/000000522751.png"
+      },
+      "flux_seed": 522751,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 523241,
+      "caption": "A busy street with several lanes and a crossing sign in the foreground.",
+      "images": {
+        "real": "real/000000523241.jpg",
+        "sd35": "sd35/000000523241.png",
+        "flux": "flux/000000523241.png"
+      },
+      "flux_seed": 523241,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 526256,
+      "caption": "Large brick building with towers and clocks in daytime.",
+      "images": {
+        "real": "real/000000526256.jpg",
+        "sd35": "sd35/000000526256.png",
+        "flux": "flux/000000526256.png"
+      },
+      "flux_seed": 526256,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 526751,
+      "caption": "A boat sitting on top of a beach next to a body of water.",
+      "images": {
+        "real": "real/000000526751.jpg",
+        "sd35": "sd35/000000526751.png",
+        "flux": "flux/000000526751.png"
+      },
+      "flux_seed": 526751,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 529568,
+      "caption": "A big fancy glass chandelier hanging in a small kitchen.",
+      "images": {
+        "real": "real/000000529568.jpg",
+        "sd35": "sd35/000000529568.png",
+        "flux": "flux/000000529568.png"
+      },
+      "flux_seed": 529568,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 540502,
+      "caption": "A white refrigerator and a counter in a room.",
+      "images": {
+        "real": "real/000000540502.jpg",
+        "sd35": "sd35/000000540502.png",
+        "flux": "flux/000000540502.png"
+      },
+      "flux_seed": 540502,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 540962,
+      "caption": "A living room has white furniture and fire place.",
+      "images": {
+        "real": "real/000000540962.jpg",
+        "sd35": "sd35/000000540962.png",
+        "flux": "flux/000000540962.png"
+      },
+      "flux_seed": 540962,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 543528,
+      "caption": "A big plane flying low  on a cloudy sky",
+      "images": {
+        "real": "real/000000543528.jpg",
+        "sd35": "sd35/000000543528.png",
+        "flux": "flux/000000543528.png"
+      },
+      "flux_seed": 543528,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 547502,
+      "caption": "Four dogs playing with a Frisbee on a lawn.",
+      "images": {
+        "real": "real/000000547502.jpg",
+        "sd35": "sd35/000000547502.png",
+        "flux": "flux/000000547502.png"
+      },
+      "flux_seed": 547502,
+      "flux_shard": "shard-0003"
+    },
+    {
+      "image_id": 550939,
+      "caption": "A green street sign sitting on top of a pole.",
+      "images": {
+        "real": "real/000000550939.jpg",
+        "sd35": "sd35/000000550939.png",
+        "flux": "flux/000000550939.png"
+      },
+      "flux_seed": 550939,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 552371,
+      "caption": "Close up of two horses inside of the fence",
+      "images": {
+        "real": "real/000000552371.jpg",
+        "sd35": "sd35/000000552371.png",
+        "flux": "flux/000000552371.png"
+      },
+      "flux_seed": 552371,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 559513,
+      "caption": "a blue plate with some shrimp a fork knife and other  items of food",
+      "images": {
+        "real": "real/000000559513.jpg",
+        "sd35": "sd35/000000559513.png",
+        "flux": "flux/000000559513.png"
+      },
+      "flux_seed": 559513,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 559707,
+      "caption": "A plate of broccoli, ham, pasta and parmesan.",
+      "images": {
+        "real": "real/000000559707.jpg",
+        "sd35": "sd35/000000559707.png",
+        "flux": "flux/000000559707.png"
+      },
+      "flux_seed": 559707,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 561465,
+      "caption": "Donuts in a box and a type of meat on a plate.",
+      "images": {
+        "real": "real/000000561465.jpg",
+        "sd35": "sd35/000000561465.png",
+        "flux": "flux/000000561465.png"
+      },
+      "flux_seed": 561465,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 562197,
+      "caption": "Pictures of different types of prepared food containing beans.",
+      "images": {
+        "real": "real/000000562197.jpg",
+        "sd35": "sd35/000000562197.png",
+        "flux": "flux/000000562197.png"
+      },
+      "flux_seed": 562197,
+      "flux_shard": "shard-0002"
+    },
+    {
+      "image_id": 565391,
+      "caption": "A jeep with a dead bird on the windshield.",
+      "images": {
+        "real": "real/000000565391.jpg",
+        "sd35": "sd35/000000565391.png",
+        "flux": "flux/000000565391.png"
+      },
+      "flux_seed": 565391,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 565469,
+      "caption": "there is a very tall tower with a clock at the top",
+      "images": {
+        "real": "real/000000565469.jpg",
+        "sd35": "sd35/000000565469.png",
+        "flux": "flux/000000565469.png"
+      },
+      "flux_seed": 565469,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 565989,
+      "caption": "Large clock sitting on the side of a large building.",
+      "images": {
+        "real": "real/000000565989.jpg",
+        "sd35": "sd35/000000565989.png",
+        "flux": "flux/000000565989.png"
+      },
+      "flux_seed": 565989,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 570169,
+      "caption": "a brown teddy bear and some wooden block toys",
+      "images": {
+        "real": "real/000000570169.jpg",
+        "sd35": "sd35/000000570169.png",
+        "flux": "flux/000000570169.png"
+      },
+      "flux_seed": 570169,
+      "flux_shard": "shard-0001"
+    },
+    {
+      "image_id": 571804,
+      "caption": "Ten porcelain pieces with floral patterns painted on them.",
+      "images": {
+        "real": "real/000000571804.jpg",
+        "sd35": "sd35/000000571804.png",
+        "flux": "flux/000000571804.png"
+      },
+      "flux_seed": 571804,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 578236,
+      "caption": "A large lizard sitting on stone steps with three birds.",
+      "images": {
+        "real": "real/000000578236.jpg",
+        "sd35": "sd35/000000578236.png",
+        "flux": "flux/000000578236.png"
+      },
+      "flux_seed": 578236,
+      "flux_shard": "shard-0000"
+    },
+    {
+      "image_id": 579091,
+      "caption": "A plate of broccoli and meat on a table.",
+      "images": {
+        "real": "real/000000579091.jpg",
+        "sd35": "sd35/000000579091.png",
+        "flux": "flux/000000579091.png"
+      },
+      "flux_seed": 579091,
+      "flux_shard": "shard-0003"
+    }
+  ]
+}
