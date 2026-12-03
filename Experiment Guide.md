@@ -50,3 +50,90 @@ Report **runtime per image** for each model and method alongside AUROC so we can
 - The VAE-only baseline is inspired by autoencoder reconstruction-error detection. [AEROBLADE](https://arxiv.org/abs/2401.17879)
 - The one-step method draws on work using latent reconstruction error. [LaRE²](https://arxiv.org/abs/2403.17465)
 - Full inversion is motivated by diffusion reconstruction-error detection. [DIRE](https://arxiv.org/abs/2303.09295)
+
+## Run the reconstruction experiment
+
+The runner reads `data/prepared/manifest.json`. Recreate it with `python scripts/prepare_images.py` after copying or cloning the project. Run commands from the project root.
+
+The matched COCO subset in `data/annotations/` keeps all 1,000 caption annotations and 998 object instances for the 200 real photos. Every shared prompt matches a caption for its COCO image ID, and none of the photos has a `person` annotation. [COCO 2017 annotation archive](https://huggingface.co/datasets/pcuenq/coco-2017-mirror/blob/fbbee70f52f540987cca6936c9f1d7b1ff969ad1/annotations_trainval2017.zip)
+
+### Checkpoints and settings
+
+| Reconstruction model | Checkpoint | Generation provenance |
+| --- | --- | --- |
+| `sd35` | `stabilityai/stable-diffusion-3.5-medium` | SD3.5 script and config specify BF16, 40 steps, and CFG 4.5. |
+| `flux` | `black-forest-labs/FLUX.1-dev` | All four archived manifests name `/scratch/hernap/FLUX.1-dev`, 50 steps, guidance 3.5, and CPU offload. The generation script uses BF16. |
+
+The repository does not record exact checkpoint revisions. Use the original Diffusers directories if the team still has them and you have access. Otherwise use the official checkpoints and record the Hugging Face commit with `--revision` for each model. Access to downloads requires the corresponding model terms and an account with access. [SD3.5 Medium](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium) · [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev)
+
+All methods use the deterministic VAE posterior mode in FP32. One-step reconstruction uses effective noise level 0.5 and Gaussian noise seeded by the COCO image ID plus the configured base seed. ODE reconstruction uses explicit Euler with 20 steps per direction on the checkpoint scheduler's sigma grid. Both flow methods condition on the shared COCO caption, with SD3.5 CFG 4.5 and FLUX guidance 3.5. The resulting AUROC describes caption-conditioned detection on this matched dataset.
+
+### USI Rosa or another Slurm cluster
+
+Use a GPU node with enough memory for the full FLUX transformer. USI documents access via `rosa.usi.ch` from its network or VPN. Rosa's live Slurm listing on 3 December 2026 showed 40 GB A100s on `icsnode05` and `icsnode06` with the GRES type `NVIDIAA100-PCIE-40GB`. Confirm availability and the exact type with `sinfo -N -p gpu -o '%N %G %t'` before submitting. [USI cluster documentation](https://www.ci.inf.usi.ch/research/resources/)
+
+From the project root on your Mac, replace the account placeholder and copy the project including the local scripts and original images.
+
+```bash
+CLUSTER=YOUR_USI_USERNAME@rosa.usi.ch
+rsync -av --exclude=.git --exclude=.venv --exclude=data/prepared --exclude=outputs \
+    ./ "$CLUSTER:~/genai-project/"
+ssh "$CLUSTER"
+```
+
+On the cluster, use a Python environment with CUDA-enabled PyTorch. Install the dependencies in a virtual environment or an existing project environment. The reconstruction interfaces were checked against Diffusers 0.35.2 and Transformers 4.56.1.
+
+```bash
+cd ~/genai-project
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt 'diffusers==0.35.2' 'transformers==4.56.1'
+python scripts/prepare_images.py
+```
+
+If using the Hub, run `hf auth login` in the cluster terminal with a read token for an account that can access both checkpoints. Export `SD35_REVISION` and `FLUX_REVISION` to pin the two Hub commits when submitting. If using local checkpoints, export `SD35_WEIGHTS` and `FLUX_WEIGHTS` as paths to readable Diffusers folders. The Slurm script uses local files for the corresponding model. Keep tokens out of scripts, notebooks, and job logs.
+
+Submit a three-triplet pilot covering all six model/method combinations. On another Slurm cluster, replace the partition and GPU resource flags. Run `squeue -u "$USER"` and inspect the `slurm-*.out` logs for failures or memory issues.
+
+```bash
+CPU_OFFLOAD=1 sbatch --partition=gpu --gres=gpu:NVIDIAA100-PCIE-40GB:1 --time=02:00:00 \
+    scripts/reconstruct.sbatch --limit 3 --save-images --output outputs/reconstruction/pilot
+python scripts/evaluate_reconstruction.py --require-all --output outputs/reconstruction/pilot
+```
+
+After the pilot, submit the full run. Allow roughly the pilot's **steady-state** seconds per image times 600 for each job, plus startup and scheduling margin. The script checkpoints after every triplet. Resubmit the same command if a job reaches its time limit. Use a fresh output directory for changed model or reconstruction settings.
+
+```bash
+CPU_OFFLOAD=1 sbatch --partition=gpu --gres=gpu:NVIDIAA100-PCIE-40GB:1 scripts/reconstruct.sbatch
+python scripts/evaluate_reconstruction.py --require-all
+```
+
+Individual runs write `scores.csv` and `settings.json` under each model and method. The evaluator writes `summary.csv` and `roc.png` for the common cohort. AUROC uses negative pixel MAE as the fake score. The MAE is computed from floating point RGB values in [0, 1]. Runtime includes prompt encoding when applicable, encoding and decoding, and output transfer to CPU. It excludes model loading and writing to disk. Use results recorded on the same GPU type for runtime comparisons.
+
+### Google Colab or Kaggle
+
+Use a GPU notebook for the VAE-only pilot. For full FLUX, prefer an A100-class GPU with enough host RAM to offload components. A free notebook's GPU selection, RAM, and session limits can vary. Keep the reconstruction checkpoints on persistent storage if you expect to resume. [Colab resource limits](https://research.google.com/colaboratory/faq.html) · [Kaggle notebook setup](https://www.kaggle.com/docs/notebooks)
+
+Upload a private archive of the project and dataset to your notebook storage, extract it into the notebook workspace, and set the notebook's working directory to the extracted project root. Install the reconstruction dependencies and prepare the images.
+
+```python
+%pip install diffusers==0.35.2 transformers==4.56.1 accelerate sentencepiece protobuf pillow scikit-learn pandas matplotlib pyyaml
+!nvidia-smi
+!python scripts/prepare_images.py
+```
+
+Give the runtime read access to the gated models through the platform's secret manager. On Colab, add an `HF_TOKEN` secret and grant the notebook access to it.
+
+```python
+import os
+from google.colab import userdata
+os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
+```
+
+Use the same CLI as on Slurm. Start with the two VAEs. On a suitable GPU, repeat with `--method one-step --cpu-offload` and `--method ode --cpu-offload` for each model.
+
+```python
+!python scripts/reconstruct.py --model sd35 --method vae --device cuda --limit 3 --output outputs/reconstruction/pilot
+!python scripts/reconstruct.py --model flux --method vae --device cuda --limit 3 --output outputs/reconstruction/pilot
+!python scripts/evaluate_reconstruction.py --output outputs/reconstruction/pilot
+```
