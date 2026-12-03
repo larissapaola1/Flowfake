@@ -23,6 +23,15 @@ Each model first encodes the input image into a compressed numerical representat
 
 The one-step and full-inversion methods follow each model’s noise and timestep conventions. Full inversion is approximate. A closer reconstruction only helps detection if it improves separation between real and generated images.
 
+
+### Steps:
+- Start with a few matched COCO, FLUX, and SD3.5 images. Apply the same
+  preprocessing and compare each reconstruction with the prepared image it received.
+- Run VAE-only, one-step, and full ODE inversion with both reconstruction models.
+  Record the VAE latent choice, one-step noise level and seed, inversion time
+  range, solver and step count, and any prompt and guidance settings.
+
+
 ## Evaluation
 
 Compare each reconstruction with **the same prepared image that went into the model**. For example, when FLUX reconstructs an SD3.5 image, the reference is that SD3.5 image. The difference between the prepared input and its reconstruction gives one error score per image.

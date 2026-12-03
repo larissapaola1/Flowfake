@@ -11,3 +11,5 @@ __pycache__/
 # macOS metadata
 .DS_Store
 Paola_Flux_README.md
+
+generate_flux.sbatch
