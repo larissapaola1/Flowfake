@@ -6,7 +6,7 @@ We use two pretrained flow-matching models, **SD3.5 Medium** and **FLUX.1-dev**,
 
 ## Dataset and image generation
 
-1. **Select real photos.** Use COCO 2017 photos with no `person` annotation and choose one existing COCO caption per photo.
+1. **Select real photos.** Use COCO 2017 photos with no `person` annotation. Keep every COCO caption and object annotation for each photo, and choose one caption as the shared model prompt.
 2. **Generate two images per photo.** Give that caption to SD3.5 Medium and FLUX.1-dev. This gives us three images for each caption: the real photo, the SD3.5 image, and the FLUX image.
 3. **Prepare all three images.** Apply the same preprocessing, use the same final resolution, and save the prepared images as PNGs. These saved images are the references for measuring reconstruction error.
 4. **Reconstruct each image with both models.** Give all three images to SD3.5, then give the same three images to FLUX. Each model reconstructs each input using all three methods below.
@@ -23,6 +23,15 @@ Each model first encodes the input image into a compressed numerical representat
 
 The one-step and full-inversion methods follow each model’s noise and timestep conventions. Full inversion is approximate. A closer reconstruction only helps detection if it improves separation between real and generated images.
 
+
+### Steps:
+- Start with a few matched COCO, FLUX, and SD3.5 images. Apply the same
+  preprocessing and compare each reconstruction with the prepared image it received.
+- Run VAE-only, one-step, and full ODE inversion with both reconstruction models.
+  Record the VAE latent choice, one-step noise level and seed, inversion time
+  range, solver and step count, and any prompt and guidance settings.
+
+
 ## Evaluation
 
 Compare each reconstruction with **the same prepared image that went into the model**. For example, when FLUX reconstructs an SD3.5 image, the reference is that SD3.5 image. The difference between the prepared input and its reconstruction gives one error score per image.
@@ -35,10 +44,6 @@ For each method, calculate **AUROC** to measure how well the error scores separa
 | **FLUX.1-dev** | Cross-model detection | Own-model detection |
 
 Report **runtime per image** for each model and method alongside AUROC so we can compare detection performance with computational cost.
-
-## Pilot
-
-Start with a small set of real and generated images. Inspect the reconstructions, verify that the three methods behave as intended, and time each method before running the full experiment. Choose settings during the pilot, then evaluate on a separate set of COCO photos and their generated images. Overlapping error scores are a possible result of the experiment.
 
 ## Related work
 
