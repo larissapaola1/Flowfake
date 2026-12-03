@@ -1,0 +1,265 @@
+{
+  "settings": {
+    "size": 512,
+    "models": {
+      "flux": {
+        "id": "/scratch/hernap/FLUX.1-dev",
+        "steps": 50,
+        "cfg": 3.5
+      }
+    },
+    "cpu_offload": true
+  },
+  "photos": [
+    {
+      "image_id": 395343,
+      "caption": "three vases with flowers inside on a table",
+      "seed": 395343
+    },
+    {
+      "image_id": 434479,
+      "caption": "THERE IS PIZZA ON THE PLATE ON THE TABLE",
+      "seed": 434479
+    },
+    {
+      "image_id": 41872,
+      "caption": "A bedroom with built in television and open fireplace",
+      "seed": 41872
+    },
+    {
+      "image_id": 263796,
+      "caption": "A red toilet in a very small bathroom.",
+      "seed": 263796
+    },
+    {
+      "image_id": 529568,
+      "caption": "A big fancy glass chandelier hanging in a small kitchen.",
+      "seed": 529568
+    },
+    {
+      "image_id": 504711,
+      "caption": "A fork rests on a plate next to a piece of cake.",
+      "seed": 504711
+    },
+    {
+      "image_id": 416758,
+      "caption": "A herd of black and white cattle standing on a lush green hillside.",
+      "seed": 416758
+    },
+    {
+      "image_id": 310200,
+      "caption": "The dessert has been split into two halves on the plate.",
+      "seed": 310200
+    },
+    {
+      "image_id": 493799,
+      "caption": "A plate topped with vegetables, meat and fruit.",
+      "seed": 493799
+    },
+    {
+      "image_id": 365766,
+      "caption": "A kitchen area with a stove, sink and microwave.",
+      "seed": 365766
+    },
+    {
+      "image_id": 223090,
+      "caption": "A white plate topped with dicked up lettuce next to carrots.",
+      "seed": 223090
+    },
+    {
+      "image_id": 523241,
+      "caption": "A busy street with several lanes and a crossing sign in the foreground.",
+      "seed": 523241
+    },
+    {
+      "image_id": 148730,
+      "caption": "a boat is sitting next to a dock",
+      "seed": 148730
+    },
+    {
+      "image_id": 288882,
+      "caption": "Two large giraffes inside a fenced area interact with one another",
+      "seed": 288882
+    },
+    {
+      "image_id": 148957,
+      "caption": "A box contains six donuts with varying types of glazes and toppings.",
+      "seed": 148957
+    },
+    {
+      "image_id": 104198,
+      "caption": "A sign is next to an ornate white gazebo.",
+      "seed": 104198
+    },
+    {
+      "image_id": 253002,
+      "caption": "Closeup of a logo on a blue and red bus.",
+      "seed": 253002
+    },
+    {
+      "image_id": 550939,
+      "caption": "A green street sign sitting on top of a pole.",
+      "seed": 550939
+    },
+    {
+      "image_id": 155443,
+      "caption": "A train pulling into the station in a city.",
+      "seed": 155443
+    },
+    {
+      "image_id": 316015,
+      "caption": "A cat is sitting on a desk next to a computer.",
+      "seed": 316015
+    },
+    {
+      "image_id": 106281,
+      "caption": "Two trains passing each other on seperate tacks.",
+      "seed": 106281
+    },
+    {
+      "image_id": 80949,
+      "caption": "A KITTEN NAPPING ON THE KEYBOARD OF A LAPTOP.",
+      "seed": 80949
+    },
+    {
+      "image_id": 338901,
+      "caption": "a brown white and black dog is laying on a gray couch",
+      "seed": 338901
+    },
+    {
+      "image_id": 490125,
+      "caption": "White birds are gathered around a water puddle.",
+      "seed": 490125
+    },
+    {
+      "image_id": 578236,
+      "caption": "A large lizard sitting on stone steps with three birds.",
+      "seed": 578236
+    },
+    {
+      "image_id": 108440,
+      "caption": "A train that is on a rail over a bridge.",
+      "seed": 108440
+    },
+    {
+      "image_id": 361180,
+      "caption": "A brown bear walking with rocks in the background.",
+      "seed": 361180
+    },
+    {
+      "image_id": 451150,
+      "caption": "Half a dozen donuts are sitting in a box.",
+      "seed": 451150
+    },
+    {
+      "image_id": 322895,
+      "caption": "A living room that has a bunch of different couches.",
+      "seed": 322895
+    },
+    {
+      "image_id": 210502,
+      "caption": "Part of train car with a door to the rear connected to the car behind it",
+      "seed": 210502
+    },
+    {
+      "image_id": 571804,
+      "caption": "Ten porcelain pieces with floral patterns painted on them.",
+      "seed": 571804
+    },
+    {
+      "image_id": 494427,
+      "caption": "A laptop computer sitting on top of a wooden table.",
+      "seed": 494427
+    },
+    {
+      "image_id": 458790,
+      "caption": "A view from the inside of a train from a side window.",
+      "seed": 458790
+    },
+    {
+      "image_id": 540502,
+      "caption": "A white refrigerator and a counter in a room.",
+      "seed": 540502
+    },
+    {
+      "image_id": 266082,
+      "caption": "A red fire hydrant in front of a skyscraper",
+      "seed": 266082
+    },
+    {
+      "image_id": 66817,
+      "caption": "A white plate topped with meat veggies and rice with sauce.",
+      "seed": 66817
+    },
+    {
+      "image_id": 565989,
+      "caption": "Large clock sitting on the side of a large building.",
+      "seed": 565989
+    },
+    {
+      "image_id": 14007,
+      "caption": "A cat stands on top of a blue electric device.",
+      "seed": 14007
+    },
+    {
+      "image_id": 101787,
+      "caption": "An airplane flies high above in the sky with telephone lines in the picture as well.",
+      "seed": 101787
+    },
+    {
+      "image_id": 410428,
+      "caption": "A herd of sheep are grazing in a green field.",
+      "seed": 410428
+    },
+    {
+      "image_id": 802,
+      "caption": "A kitchen with a refrigerator, stove and oven with cabinets.",
+      "seed": 802
+    },
+    {
+      "image_id": 512403,
+      "caption": "A vase of feathers on a shelf by some art.",
+      "seed": 512403
+    },
+    {
+      "image_id": 342295,
+      "caption": "A white toilet sitting next to a bath tub filled with paintings.",
+      "seed": 342295
+    },
+    {
+      "image_id": 245102,
+      "caption": "A bright red light that is on the side of a snow covered street.",
+      "seed": 245102
+    },
+    {
+      "image_id": 333772,
+      "caption": "The two cats are laying beside of the computer on the keyboard.",
+      "seed": 333772
+    },
+    {
+      "image_id": 66926,
+      "caption": "Several rows of donuts sitting on a table.",
+      "seed": 66926
+    },
+    {
+      "image_id": 195165,
+      "caption": "A bathroom with a lot of items near the sink and counter.",
+      "seed": 195165
+    },
+    {
+      "image_id": 226171,
+      "caption": "A computer monitor sitting above a computer keyboard.",
+      "seed": 226171
+    },
+    {
+      "image_id": 239627,
+      "caption": "A white kitchen sink filled with dishes and eating utensils.",
+      "seed": 239627
+    },
+    {
+      "image_id": 152870,
+      "caption": "A giraffe standing on a grass covered field.",
+      "seed": 152870
+    }
+  ]
+}
