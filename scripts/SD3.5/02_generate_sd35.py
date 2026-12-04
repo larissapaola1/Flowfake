@@ -74,8 +74,9 @@ def load_pipeline(model_id: str) -> StableDiffusion3Pipeline:
     # A100 has 40GB VRAM — load everything to GPU directly.
     # Do NOT call enable_model_cpu_offload() after .to("cuda"); they conflict.
     pipe = StableDiffusion3Pipeline.from_pretrained(
-        model_id,
-        torch_dtype=torch.bfloat16,
+             "stabilityai/stable-diffusion-3.5-medium",
+             revision="b940f670f0eda2d07fbb75229e779da1ad11eb80",
+             torch_dtype=torch.bfloat16,
     ).to("cuda")
     print(f"Model loaded. VRAM used: {torch.cuda.memory_allocated()/1e9:.1f} GB")
     return pipe
