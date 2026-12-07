@@ -81,6 +81,11 @@ def load_pipeline(model_id: str, offline: bool = False) -> "StableDiffusion3Pipe
     # Do NOT call enable_model_cpu_offload() after .to("cuda"); they conflict.
     pipe = StableDiffusion3Pipeline.from_pretrained(
         model_id,
+        revision=(
+            "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+            if model_id == MODEL_ID and not offline
+            else None
+        ),
         torch_dtype=torch.bfloat16,
         local_files_only=offline,
     ).to("cuda")
