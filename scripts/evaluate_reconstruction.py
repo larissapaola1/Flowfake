@@ -14,7 +14,7 @@ from sklearn.metrics import roc_auc_score, roc_curve
 from reconstruct import METHODS, ROOT, SOURCES
 
 
-def evaluate(output, require_all):
+def evaluate(output, require_all, one_method_per_model=False):
     pairs = []
     cohort = None
     for model in SOURCES[1:]:
@@ -25,7 +25,8 @@ def evaluate(output, require_all):
                 continue
             settings = json.loads((folder / "settings.json").read_text())
             scores = pd.read_csv(folder / "scores.csv")
-            expected = {(image_id, source) for image_id in settings["image_ids"] for source in SOURCES}
+            sources = tuple(settings.get("sources", SOURCES))
+            expected = {(image_id, source) for image_id in settings["image_ids"] for source in sources}
             observed = set(zip(scores["image_id"], scores["source"]))
             if not observed <= expected or len(observed) != len(scores):
                 raise ValueError(f"Unexpected or duplicate score rows in {folder}")
@@ -36,7 +37,7 @@ def evaluate(output, require_all):
                 raise ValueError(f"Settings disagree with the condition in {folder}")
             if not np.isfinite(scores[["mae", "seconds"]].to_numpy()).all():
                 raise ValueError(f"Non-finite scores or runtimes in {folder}")
-            fingerprint = (settings["manifest_sha256"], set(settings["image_ids"]))
+            fingerprint = (settings["manifest_sha256"], set(settings["image_ids"]), sources)
             if cohort is not None and fingerprint != cohort:
                 raise ValueError(f"Cannot compare a different set of inputs in {folder}.")
             cohort = fingerprint
@@ -44,33 +45,44 @@ def evaluate(output, require_all):
 
     if not pairs or (require_all and len(pairs) != 6):
         raise SystemExit(f"{len(pairs)}/6 conditions complete. No report written.")
+    if one_method_per_model and (len(pairs) != 2 or {row[0] for row in pairs} != set(SOURCES[1:])):
+        raise SystemExit("Expected one completed method for SD3.5 and one for FLUX. No report written.")
 
     summary = []
-    figure, axes = plt.subplots(2, 3, figsize=(11, 6.5), sharex=True, sharey=True,
+    grid = [[(model, method) for model, method, _, _ in pairs]] if one_method_per_model else [
+        [(model, method) for method in METHODS] for model in SOURCES[1:]
+    ]
+    figure, axes = plt.subplots(len(grid), len(grid[0]), figsize=(11, 3.8 if one_method_per_model else 6.5),
+                                sharex=True, sharey=True, squeeze=False,
                                 layout="constrained")
     figure.supxlabel("False positive rate")
     figure.supylabel("True positive rate")
-    for i, model in enumerate(SOURCES[1:]):
-        for j, method in enumerate(METHODS):
+    positions = {}
+    for i, row in enumerate(grid):
+        for j, (model, method) in enumerate(row):
+            positions[model, method] = axes[i, j]
             axes[i, j].set_title(f"{model.upper()} · {method}")
             axes[i, j].plot([0, 1], [0, 1], color="0.7", linestyle="--")
             axes[i, j].text(0.5, 0.4, "Pending", ha="center", color="0.4")
 
     for model, method, scores, settings in pairs:
-        ax = axes[SOURCES[1:].index(model), METHODS.index(method)]
+        ax = positions[model, method]
         ax.texts[0].remove()
-        for fake in SOURCES[1:]:
+        for fake in settings.get("sources", SOURCES)[1:]:
             subset = scores[scores["source"].isin(("real", fake))]
             labels = subset["source"].eq(fake)
             fake_score = -subset["mae"]
             auroc = roc_auc_score(labels, fake_score)
             fpr, tpr, _ = roc_curve(labels, fake_score)
             ax.plot(fpr, tpr, label=f"{fake.upper()} · {auroc:.3f}")
+            comparison = "external-generator"
+            if fake in SOURCES:
+                comparison = "own-model" if model == fake else "cross-model"
             summary.append({
                 "reconstructor": model,
                 "method": method,
                 "generated_by": fake,
-                "comparison": "own-model" if model == fake else "cross-model",
+                "comparison": comparison,
                 "triplets": len(settings["image_ids"]),
                 "auroc": auroc,
                 "mean_seconds_per_image": scores["seconds"].mean(),
@@ -90,6 +102,8 @@ def evaluate(output, require_all):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/reconstruction/full")
-    parser.add_argument("--require-all", action="store_true")
+    completion = parser.add_mutually_exclusive_group()
+    completion.add_argument("--require-all", action="store_true")
+    completion.add_argument("--one-method-per-model", action="store_true")
     args = parser.parse_args()
-    evaluate(args.output, args.require_all)
+    evaluate(args.output, args.require_all, args.one_method_per_model)

@@ -53,9 +53,7 @@ Report **runtime per image** for each model and method alongside AUROC so we can
 
 ## Run the reconstruction experiment
 
-The runner reads `data/prepared/manifest.json`. Recreate it with `python scripts/prepare_images.py` after copying or cloning the project. Run commands from the project root.
-
-The matched COCO subset in `data/annotations/` keeps all 1,000 caption annotations and 998 object instances for the 200 real photos. Every shared prompt matches a caption for its COCO image ID, and none of the photos has a `person` annotation. [COCO 2017 annotation archive](https://huggingface.co/datasets/pcuenq/coco-2017-mirror/blob/fbbee70f52f540987cca6936c9f1d7b1ff969ad1/annotations_trainval2017.zip)
+Run the commands from the project root. `prepare_images.py` builds `data/prepared/manifest.json` from the matched inputs. The 200 real COCO photos have no `person` annotations. Each triplet uses a caption from its COCO image ID. [COCO 2017 annotations](https://huggingface.co/datasets/pcuenq/coco-2017-mirror/blob/fbbee70f52f540987cca6936c9f1d7b1ff969ad1/annotations_trainval2017.zip)
 
 ### Checkpoints and settings
 
@@ -64,76 +62,50 @@ The matched COCO subset in `data/annotations/` keeps all 1,000 caption annotatio
 | `sd35` | `stabilityai/stable-diffusion-3.5-medium` | SD3.5 script and config specify BF16, 40 steps, and CFG 4.5. |
 | `flux` | `black-forest-labs/FLUX.1-dev` | All four archived manifests name `/scratch/hernap/FLUX.1-dev`, 50 steps, guidance 3.5, and CPU offload. The generation script uses BF16. |
 
-The repository does not record exact checkpoint revisions. Use the original Diffusers directories if the team still has them and you have access. Otherwise use the official checkpoints and record the Hugging Face commit with `--revision` for each model. Access to downloads requires the corresponding model terms and an account with access. [SD3.5 Medium](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium) · [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev)
+Use the original Diffusers checkpoint directories with `--weights` when available. For Hugging Face downloads, use `--revision` to record the exact model commit. [SD3.5 Medium](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium) · [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev)
 
-All methods use the deterministic VAE posterior mode in FP32. One-step reconstruction uses effective noise level 0.5 and Gaussian noise seeded by the COCO image ID plus the configured base seed. ODE reconstruction uses explicit Euler with 20 steps per direction on the checkpoint scheduler's sigma grid. Both flow methods condition on the shared COCO caption, with SD3.5 CFG 4.5 and FLUX guidance 3.5. The resulting AUROC describes caption-conditioned detection on this matched dataset.
+All methods use the deterministic VAE posterior mode in FP32. One-step uses noise level 0.5 and seeds the noise with the base seed plus the COCO image ID. ODE uses 20 Euler steps in each direction on the checkpoint’s sigma grid. Both flow methods use the shared caption, with guidance 4.5 for SD3.5 and 3.5 for FLUX.
 
-### USI Rosa or another Slurm cluster
+### Run and evaluate
 
-Use a GPU node with enough memory for the full FLUX transformer. USI documents access via `rosa.usi.ch` from its network or VPN. Rosa's live Slurm listing on 3 December 2026 showed 40 GB A100s on `icsnode05` and `icsnode06` with the GRES type `NVIDIAA100-PCIE-40GB`. Confirm availability and the exact type with `sinfo -N -p gpu -o '%N %G %t'` before submitting. [USI cluster documentation](https://www.ci.inf.usi.ch/research/resources/)
-
-From the project root on your Mac, replace the account placeholder and copy the project including the local scripts and original images.
+In a GPU environment, including Colab or Kaggle, install the dependencies and prepare the inputs.
 
 ```bash
-CLUSTER=YOUR_USI_USERNAME@rosa.usi.ch
-rsync -av --exclude=.git --exclude=.venv --exclude=data/prepared --exclude=outputs \
-    ./ "$CLUSTER:~/genai-project/"
-ssh "$CLUSTER"
-```
-
-On the cluster, use a Python environment with CUDA-enabled PyTorch. Install the dependencies in a virtual environment or an existing project environment. The reconstruction interfaces were checked against Diffusers 0.35.2 and Transformers 4.56.1.
-
-```bash
-cd ~/genai-project
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt 'diffusers==0.35.2' 'transformers==4.56.1'
 python scripts/prepare_images.py
 ```
 
-If using the Hub, run `hf auth login` in the cluster terminal with a read token for an account that can access both checkpoints. Export `SD35_REVISION` and `FLUX_REVISION` to pin the two Hub commits when submitting. If using local checkpoints, export `SD35_WEIGHTS` and `FLUX_WEIGHTS` as paths to readable Diffusers folders. The Slurm script uses local files for the corresponding model. Keep tokens out of scripts, notebooks, and job logs.
-
-Submit a three-triplet pilot covering all six model/method combinations. On another Slurm cluster, replace the partition and GPU resource flags. Run `squeue -u "$USER"` and inspect the `slurm-*.out` logs for failures or memory issues.
+Run `reconstruct.py` for each combination of model (`sd35`, `flux`) and method (`vae`, `one-step`, `ode`) using the same output folder. For a pilot, add `--limit 3` and use a separate output folder. Use `--cpu-offload` for the flow methods if GPU memory is limited.
 
 ```bash
-CPU_OFFLOAD=1 sbatch --partition=gpu --gres=gpu:NVIDIAA100-PCIE-40GB:1 --time=02:00:00 \
-    scripts/reconstruct.sbatch --limit 3 --save-images --output outputs/reconstruction/pilot
-python scripts/evaluate_reconstruction.py --require-all --output outputs/reconstruction/pilot
+RUN=outputs/reconstruction/full-with-images
+python scripts/reconstruct.py --model sd35 --method vae --device cuda --save-images --output "$RUN"
 ```
 
-After the pilot, submit the full run. Allow roughly the pilot's **steady-state** seconds per image times 600 for each job, plus startup and scheduling margin. The script checkpoints after every triplet. Resubmit the same command if a job reaches its time limit. Use a fresh output directory for changed model or reconstruction settings.
+Each combination writes `scores.csv` and `settings.json`, plus `images/` when `--save-images` is set. Run the evaluator after all six combinations finish.
 
 ```bash
-CPU_OFFLOAD=1 sbatch --partition=gpu --gres=gpu:NVIDIAA100-PCIE-40GB:1 scripts/reconstruct.sbatch
-python scripts/evaluate_reconstruction.py --require-all
+python scripts/evaluate_reconstruction.py --require-all --output "$RUN"
 ```
 
-Individual runs write `scores.csv` and `settings.json` under each model and method. The evaluator writes `summary.csv` and `roc.png` for the common cohort. AUROC uses negative pixel MAE as the fake score. The MAE is computed from floating point RGB values in [0, 1]. Runtime includes prompt encoding when applicable, encoding and decoding, and output transfer to CPU. It excludes model loading and writing to disk. Use results recorded on the same GPU type for runtime comparisons.
+The evaluator checks that the runs used the same cohort and writes `summary.csv` and `roc.png`. It uses negative pixel MAE as the detection score. Runtime per image includes reconstruction and excludes model loading and disk writes. Compare runtimes from the same GPU type.
 
-### Google Colab or Kaggle
+### Optional Synthbuster check
 
-Use a GPU notebook for the VAE-only pilot. For full FLUX, prefer an A100-class GPU with enough host RAM to offload components. A free notebook's GPU selection, RAM, and session limits can vary. Keep the reconstruction checkpoints on persistent storage if you expect to resume. [Colab resource limits](https://research.google.com/colaboratory/faq.html) · [Kaggle notebook setup](https://www.kaggle.com/docs/notebooks)
+Choose the method with the highest COCO `cross-model` AUROC for each reconstructor. Use the two selected `settings.json` files to run those methods on the external cohort.
 
-Upload a private archive of the project and dataset to your notebook storage, extract it into the notebook workspace, and set the notebook's working directory to the extracted project root. Install the reconstruction dependencies and prepare the images.
+Prepare 50 matched triplets of real RAISE photos, DALL·E 3 images, and Midjourney v5 images. Save the RAISE CSV at the path below. If you have the Synthbuster ZIP locally, append `--archive /path/to/synthbuster.zip`. [RAISE-1k CSV](https://loki.disi.unitn.it/RAISE/confirm.php?package=1k) · [Synthbuster archive](https://zenodo.org/records/10066460)
 
-```python
-%pip install diffusers==0.35.2 transformers==4.56.1 accelerate sentencepiece protobuf pillow scikit-learn pandas matplotlib pyyaml
-!nvidia-smi
-!python scripts/prepare_images.py
+```bash
+python scripts/prepare_synthbuster.py --raise-index data/synthbuster/RAISE_1k.csv
 ```
 
-Give the runtime read access to the gated models through the platform's secret manager. On Colab, add an `HF_TOKEN` secret and grant the notebook access to it.
+Run the first command once for each selected settings file, replacing the example path. Then evaluate both runs together.
 
-```python
-import os
-from google.colab import userdata
-os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
+```bash
+python scripts/reconstruct.py --settings-from path/to/settings.json --device cuda \
+  --manifest data/synthbuster/prepared/manifest.json --output outputs/reconstruction/synthbuster
+python scripts/evaluate_reconstruction.py --one-method-per-model --output outputs/reconstruction/synthbuster
 ```
 
-Use the same CLI as on Slurm. Start with the two VAEs. On a suitable GPU, repeat with `--method one-step --cpu-offload` and `--method ode --cpu-offload` for each model.
-
-```python
-!python scripts/reconstruct.py --model sd35 --method vae --device cuda --limit 3 --output outputs/reconstruction/pilot
-!python scripts/reconstruct.py --model flux --method vae --device cuda --limit 3 --output outputs/reconstruction/pilot
-!python scripts/evaluate_reconstruction.py --output outputs/reconstruction/pilot
-```
+Report these AUROCs as a cross-dataset check. The real-photo source and the generators both change. [Synthbuster paper](https://doi.org/10.1109/OJSP.2023.3337714) · [RAISE citation](https://loki.disi.unitn.it/RAISE/guide.html)

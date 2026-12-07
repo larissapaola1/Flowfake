@@ -1,6 +1,7 @@
 # Local datasets, run outputs, and model weights
 # /data/
 /data/prepared/
+/data/synthbuster/
 /outputs/reconstruction/
 *.safetensors
 *.ckpt

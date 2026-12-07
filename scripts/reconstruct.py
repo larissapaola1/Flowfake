@@ -184,7 +184,7 @@ def save_scores(path, rows):
     temporary.replace(path)
 
 
-def run(args):
+def run(args, reference=None):
     config = yaml.safe_load((ROOT / "base.yaml").read_text())
     model_config = config["models"][args.model]
     manifest_bytes = args.manifest.read_bytes()
@@ -193,7 +193,14 @@ def run(args):
     cohort = manifest["samples"][:args.limit]
     if not cohort:
         raise ValueError("The prepared manifest contains no triplets.")
-    weights = str(args.weights.expanduser().resolve()) if args.weights else model_config["id"]
+    sources = tuple(manifest.get("sources", SOURCES))
+    if len(sources) < 2 or sources[0] != "real" or len(set(sources)) != len(sources):
+        raise ValueError("Manifest sources must start with real and include distinct generators.")
+    if "sources" in manifest and any(set(sample["images"]) != set(sources) for sample in cohort):
+        raise ValueError("Each sample must have one image per manifest source.")
+    weights = reference["weights"] if reference else (
+        str(args.weights.expanduser().resolve()) if args.weights else model_config["id"]
+    )
     device_name = args.device
     if device_name is None:
         device_name = "cuda" if torch.cuda.is_available() else (
@@ -229,12 +236,25 @@ def run(args):
         if args.method != "vae" else None,
         "prompt": "shared COCO caption" if args.method != "vae" else None,
         "sigma": args.sigma if args.method == "one-step" else None,
-        "seed": config["seed"] if args.method == "one-step" else None,
+        "seed": (reference["seed"] if reference else config["seed"])
+        if args.method == "one-step" else None,
         "noise_seed_rule": "seed + COCO image ID" if args.method == "one-step" else None,
         "solver": "explicit Euler, both directions" if args.method == "ode" else None,
         "steps_per_direction": args.steps if args.method == "ode" else None,
         "save_images": args.save_images,
     }
+    if sources != SOURCES:
+        settings["sources"] = list(sources)
+        if args.method != "vae":
+            settings["prompt"] = "shared scene prompt"
+        if args.method == "one-step":
+            settings["noise_seed_rule"] = "seed + scene ID"
+    if reference:
+        for key in ("dtype", "vae_dtype", "posterior", "guidance", "sigma", "seed",
+                    "cpu_offload", "solver", "steps_per_direction"):
+            if settings[key] != reference[key]:
+                raise ValueError(f"Reconstruction setting {key} differs from the reference run.")
+        settings["reference_manifest_sha256"] = reference["manifest_sha256"]
 
     output = args.output / args.model / args.method
     output.mkdir(parents=True, exist_ok=True)
@@ -242,10 +262,10 @@ def run(args):
     import fcntl
     with (output / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run_condition(args, output, device, dtype, weights, settings, size, cohort)
+        run_condition(args, output, device, dtype, weights, settings, size, cohort, sources, reference)
 
 
-def run_condition(args, output, device, dtype, weights, settings, size, cohort):
+def run_condition(args, output, device, dtype, weights, settings, size, cohort, sources, reference):
     from diffusers import __version__ as diffusers_version
     from transformers import __version__ as transformers_version
 
@@ -262,7 +282,7 @@ def run_condition(args, output, device, dtype, weights, settings, size, cohort):
         with scores_path.open(newline="") as handle:
             rows = list(csv.DictReader(handle))
     done = {(int(row["image_id"]), row["source"]) for row in rows}
-    expected = {(image_id, source) for image_id in settings["image_ids"] for source in SOURCES}
+    expected = {(image_id, source) for image_id in settings["image_ids"] for source in sources}
     if not done <= expected or len(done) != len(rows):
         raise ValueError(f"Unexpected or duplicate rows in {scores_path}")
     if done == expected:
@@ -272,6 +292,8 @@ def run_condition(args, output, device, dtype, weights, settings, size, cohort):
     engine = load_model(args, device, dtype, weights)
     if args.method == "ode":
         settings["sigmas"] = engine.schedule(size, args.steps)
+        if reference and reference["sigmas"] != settings["sigmas"]:
+            raise ValueError("ODE schedule differs from the reference run.")
         if saved is not None and settings["sigmas"] != saved["sigmas"]:
             raise ValueError(f"Scheduler changed for {output}. Choose a new --output directory.")
     temporary_settings = settings_path.with_suffix(".tmp")
@@ -280,7 +302,7 @@ def run_condition(args, output, device, dtype, weights, settings, size, cohort):
 
     for index, sample in enumerate(cohort, 1):
         image_id = sample["image_id"]
-        for source in SOURCES:
+        for source in sources:
             if (image_id, source) in done:
                 continue
             path = args.manifest.parent / sample["images"][source]
@@ -305,8 +327,9 @@ def run_condition(args, output, device, dtype, weights, settings, size, cohort):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=SOURCES[1:])
-    parser.add_argument("--method", required=True, choices=METHODS)
+    parser.add_argument("--model", choices=SOURCES[1:])
+    parser.add_argument("--method", choices=METHODS)
+    parser.add_argument("--settings-from", type=Path, help="Reuse a completed reference run's reconstruction settings")
     parser.add_argument("--manifest", type=Path, default=ROOT / "data" / "prepared" / "manifest.json")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs" / "reconstruction" / "full")
     parser.add_argument("--weights", type=Path, help="Local Diffusers model or standalone VAE directory")
@@ -320,9 +343,26 @@ def main():
     parser.add_argument("--limit", type=int, help="Use only the first N triplets")
     parser.add_argument("--save-images", action="store_true")
     args = parser.parse_args()
+    reference = None
+    if args.settings_from:
+        reference = json.loads(args.settings_from.read_text())
+        if reference["model"] not in SOURCES[1:] or reference["method"] not in METHODS:
+            parser.error("The reference settings must specify a supported model and method.")
+        for key in ("model", "method"):
+            if getattr(args, key) not in (None, reference[key]):
+                parser.error(f"--{key} disagrees with --settings-from.")
+            setattr(args, key, reference[key])
+        args.revision = reference["revision"]
+        args.offline = args.offline or Path(reference["weights"]).is_absolute()
+        args.guidance = reference["guidance"]
+        args.sigma = reference["sigma"] if args.method == "one-step" else args.sigma
+        args.steps = reference["steps_per_direction"] if args.method == "ode" else args.steps
+        args.cpu_offload = reference["cpu_offload"]
+    elif not args.model or not args.method:
+        parser.error("Specify --model and --method, or use --settings-from.")
     if not 0 < args.sigma < 1 or args.steps < 1 or (args.limit is not None and args.limit < 1):
         parser.error("Use 0 < --sigma < 1 and positive --steps and --limit.")
-    run(args)
+    run(args, reference)
 
 
 if __name__ == "__main__":
