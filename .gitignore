@@ -10,7 +10,8 @@
 /.venv/
 .env
 __pycache__/
-
+.data/raw
+.data/filtered
 # macOS metadata
 .DS_Store
 Paola_Flux_README.md
