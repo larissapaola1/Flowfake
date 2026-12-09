@@ -81,14 +81,22 @@ rsync -av --exclude=.git --exclude=.venv --exclude=data/prepared --exclude=outpu
 ssh "$CLUSTER"
 ```
 
-On the cluster, use a Python environment with CUDA-enabled PyTorch. Install the dependencies in a virtual environment or an existing project environment. The reconstruction interfaces were checked against Diffusers 0.35.2 and Transformers 4.56.1.
+On Rosa, use the PyTorch CUDA 12.4 wheel. The A100 driver reported CUDA 12.4 and rejected the CUDA 13.2 PyTorch build that pip selected by default. On other clusters, select a wheel compatible with the installed driver. The reconstruction interfaces were checked against Diffusers 0.35.2 and Transformers 4.56.1. [PyTorch wheels](https://docs.pytorch.org/get-started/previous-versions/) · [NVIDIA CUDA compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
 
 ```bash
 cd ~/genai-project
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cu124
 python -m pip install -r requirements.txt 'diffusers==0.35.2' 'transformers==4.56.1'
 python scripts/prepare_images.py
+```
+
+Before the pilot, verify that PyTorch can allocate a tensor on an A100. If you already prepared the 200 triplets and only need to change the PyTorch wheel, you can reuse the environment and prepared images.
+
+```bash
+srun -p gpu --gres=gpu:NVIDIAA100-PCIE-40GB:1 --mem=4G --time=00:05:00 --immediate=15 \
+    python -c 'import torch; print(torch.__version__, torch.version.cuda, flush=True); print(torch.cuda.get_device_name(0)); print(torch.ones(1, device="cuda"))'
 ```
 
 If using the Hub, run `hf auth login` in the cluster terminal with a read token for an account that can access both checkpoints. Export `SD35_REVISION` and `FLUX_REVISION` to pin the two Hub commits when submitting. If using local checkpoints, export `SD35_WEIGHTS` and `FLUX_WEIGHTS` as paths to readable Diffusers folders. The Slurm script uses local files for the corresponding model. Keep tokens out of scripts, notebooks, and job logs.
