@@ -95,6 +95,7 @@ def evaluate(output, require_all, one_method_per_model=False):
     report = pd.DataFrame(summary)
     report.to_csv(output / "summary.csv", index=False)
     figure.savefig(output / "roc.png", dpi=180)
+    figure.savefig(output / "roc_curves.pdf", bbox_inches="tight")
     plt.close(figure)
     print(report.round(4).to_string(index=False))
 
