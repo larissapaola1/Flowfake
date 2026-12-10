@@ -14,12 +14,14 @@ from sklearn.metrics import roc_auc_score, roc_curve
 from reconstruct import METHODS, ROOT, SOURCES
 
 
-def evaluate(output, require_all, one_method_per_model=False):
+def evaluate(output, require_all, one_method_per_model=False, flow_input=None):
     pairs = []
     cohort = None
+    flow_manifest = None
     for model in SOURCES[1:]:
         for method in METHODS:
-            folder = output / model / method
+            split_flow = flow_input is not None and method != "vae"
+            folder = (flow_input if split_flow else output) / model / method
             if not (folder / "scores.csv").is_file():
                 print(f"Missing scores: {model}/{method}")
                 continue
@@ -37,7 +39,14 @@ def evaluate(output, require_all, one_method_per_model=False):
                 raise ValueError(f"Settings disagree with the condition in {folder}")
             if not np.isfinite(scores[["mae", "seconds"]].to_numpy()).all():
                 raise ValueError(f"Non-finite scores or runtimes in {folder}")
-            fingerprint = (settings["manifest_sha256"], set(settings["image_ids"]), sources)
+            manifest_hash = settings["manifest_sha256"]
+            if split_flow:
+                if flow_manifest is not None and manifest_hash != flow_manifest:
+                    raise ValueError(f"The flow methods used different manifests in {folder}.")
+                flow_manifest = manifest_hash
+                # Empty-caption reruns record the original cohort's manifest as their reference.
+                manifest_hash = settings.get("reference_manifest_sha256", manifest_hash)
+            fingerprint = (manifest_hash, set(settings["image_ids"]), sources)
             if cohort is not None and fingerprint != cohort:
                 raise ValueError(f"Cannot compare a different set of inputs in {folder}.")
             cohort = fingerprint
@@ -103,8 +112,10 @@ def evaluate(output, require_all, one_method_per_model=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/reconstruction/full")
+    parser.add_argument("--flow-input", type=Path,
+                        help="Read one-step and ODE scores from a separate run directory.")
     completion = parser.add_mutually_exclusive_group()
     completion.add_argument("--require-all", action="store_true")
     completion.add_argument("--one-method-per-model", action="store_true")
     args = parser.parse_args()
-    evaluate(args.output, args.require_all, args.one_method_per_model)
+    evaluate(args.output, args.require_all, args.one_method_per_model, args.flow_input)
