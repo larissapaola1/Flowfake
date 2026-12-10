@@ -34,6 +34,9 @@ button:disabled{opacity:.45;cursor:default}
 .caption{margin:0;font-size:clamp(1rem,2.3vw,1.25rem);line-height:1.4}
 #position{white-space:nowrap;font-variant-numeric:tabular-nums}
 .comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.7vw,18px)}
+.score-guide{grid-column:1/-1}
+.score-guide h2{margin:0 0 4px;font-size:clamp(1.05rem,2.4vw,1.3rem)}
+.score-guide p{margin:0;line-height:1.45}
 figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:clamp(8px,1.5vw,15px);background:#1b2425}
 .photo{display:block;background:#263132;width:100%;aspect-ratio:1;overflow:hidden;cursor:zoom-in;text-decoration:none;position:relative}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
@@ -41,6 +44,8 @@ figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-
 .photo[data-failed] .failed{display:grid;place-items:center;position:absolute;inset:0;padding:6px;text-align:center;color:var(--muted);font-size:.875rem}
 .photo[data-failed] img{visibility:hidden}
 figcaption{display:flex;align-items:center;gap:6px;padding:11px clamp(6px,1.5vw,16px);font-weight:650;font-size:clamp(.875rem,1.9vw,1.08rem)}
+.score-columns{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:5px clamp(6px,1.5vw,16px);border-top:1px solid var(--line);background:#222d2e;color:var(--muted);font-size:.875rem}
+.score-column{margin-left:auto;text-align:right}
 .detector{padding:8px clamp(6px,1.5vw,16px);border-top:1px solid var(--line)}
 .detector-header,.prediction{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
 .detector-name{font-size:.875rem;font-weight:650;color:#f0f3ef}
@@ -50,6 +55,7 @@ figcaption{display:flex;align-items:center;gap:6px;padding:11px clamp(6px,1.5vw,
 .verdict[data-correct="false"]{color:#ffb5a5}
 .score-settings{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px}
 .score-settings p{margin:0;line-height:1.5}
+.score-settings p+p{margin-top:6px}
 .threshold{min-width:0}
 .threshold label{display:flex;justify-content:space-between;gap:10px;margin:0}
 .threshold output{font-variant-numeric:tabular-nums;color:#f0f3ef}
@@ -61,7 +67,7 @@ dialog{border:1px solid var(--line);border-radius:14px;color:inherit;background:
 dialog::backdrop{background:rgb(0 0 0 / .8)}
 .detail-header{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:10px}
 dialog img{display:block;max-width:100%;max-height:calc(100dvh - 104px);object-fit:contain;border-radius:8px}
-@media(max-width:550px){.controls,.score-settings{grid-template-columns:1fr;gap:8px;padding:12px}nav{justify-content:flex-end}.tag{display:none}figcaption{min-height:44px}}
+@media(max-width:550px){.controls,.score-settings{grid-template-columns:1fr;gap:8px;padding:12px}nav{justify-content:flex-end}.tag,.detector-column{display:none}figcaption{min-height:44px}}
 </style>
 </head>
 <body>
@@ -76,28 +82,35 @@ dialog img{display:block;max-width:100%;max-height:calc(100dvh - 104px);object-f
     <nav aria-label="Browse images"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></nav>
   </div>
   <div class="selection" aria-live="polite" aria-atomic="true"><p class="caption" id="caption"></p><span class="muted" id="position"></span></div>
-  <section class="comparison" aria-label="Original and generated images">
+  <section class="comparison" aria-labelledby="detection-title">
+    <div class="score-guide">
+      <h2 id="detection-title">VAE detection results</h2>
+      <p class="muted">The score is the negative of the reconstruction error (−MAE). Closer to zero means the detector ranks the image as more likely to be AI-generated.</p>
+    </div>
     <figure>
       <a class="photo" id="real" data-label="Original photo"><img width="512" height="512" alt=""><span class="failed">Image unavailable</span></a>
       <figcaption><span class="tag" style="--tag:#c8f0a5" aria-hidden="true"></span>Original</figcaption>
+      <div class="score-columns"><span class="detector-column">Detector</span><span class="score-column">Score (−MAE)</span></div>
       <div class="detectors"></div>
     </figure>
     <figure>
       <a class="photo" id="flux" data-label="FLUX.1-dev"><img width="512" height="512" alt=""><span class="failed">Image unavailable</span></a>
       <figcaption><span class="tag" style="--tag:#fac08e" aria-hidden="true"></span>FLUX</figcaption>
+      <div class="score-columns"><span class="detector-column">Detector</span><span class="score-column">Score (−MAE)</span></div>
       <div class="detectors"></div>
     </figure>
     <figure>
       <a class="photo" id="sd35" data-label="Stable Diffusion 3.5 Medium"><img width="512" height="512" alt=""><span class="failed">Image unavailable</span></a>
       <figcaption><span class="tag" style="--tag:#a9c4ff" aria-hidden="true"></span>SD3.5</figcaption>
+      <div class="score-columns"><span class="detector-column">Detector</span><span class="score-column">Score (−MAE)</span></div>
       <div class="detectors"></div>
     </figure>
   </section>
   <div class="score-settings threshold">
-    <label for="cutoff">Target share of real photos flagged <output id="cutoff-value" for="cutoff"></output></label>
-    <input id="cutoff" type="range" min="0" max="50" step="5" value="10" aria-describedby="score-help cutoff-detail">
+    <label for="cutoff">False-alarm target <output id="cutoff-value" for="cutoff"></output></label>
+    <input id="cutoff" type="range" min="0" max="50" step="5" value="10" aria-describedby="false-alarm-help cutoff-detail">
+    <p class="muted" id="false-alarm-help"></p>
     <p class="muted" id="cutoff-detail"></p>
-    <p class="muted" id="score-help">Each VAE has its own cutoff. Scores are negative reconstruction error (−MAE). A score at or above its cutoff is labeled AI-generated.</p>
   </div>
   <div class="footer">
     <p class="muted">Tap an image to enlarge it.</p>
@@ -180,7 +193,10 @@ function getThreshold(realScores, percent) {
 }
 function showScores() {
   const percent = cutoff.valueAsNumber;
+  const realCount = detectors[0].realScores.length;
+  const target = Math.ceil(realCount * percent / 100);
   lookup('cutoff-value').textContent = percent + '%';
+  lookup('false-alarm-help').textContent = 'At ' + percent + '%, each detector’s cutoff is set to flag about ' + target + ' of the ' + realCount + ' real photos in this gallery as AI-generated.';
   const summaries = detectors.map(({ label, rows, realScores }, detectorIndex) => {
     const threshold = getThreshold(realScores, percent);
     for (const [index, card] of cards.entries()) {
@@ -196,9 +212,9 @@ function showScores() {
       readout.verdict.dataset.correct = String(correct);
     }
     const flagged = realScores.filter((score) => score >= threshold).length;
-    return label + ' cutoff ' + formatScore(threshold) + ' (' + flagged + '/' + realScores.length + ' real photos flagged).';
+    return label + ' flags ' + flagged + '/' + realScores.length;
   });
-  lookup('cutoff-detail').textContent = summaries.join(' ');
+  lookup('cutoff-detail').textContent = 'At this setting: ' + summaries.join(' · ') + '.';
 }
 function updateLink() {
   history.replaceState(null, '', '#image=' + Number(images[current][0]) + '&fpr=' + cutoff.value);
