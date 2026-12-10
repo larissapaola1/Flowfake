@@ -51,6 +51,7 @@ figcaption{display:flex;align-items:center;gap:6px;padding:11px clamp(6px,1.5vw,
 .detector-name{font-size:.875rem;font-weight:650;color:#f0f3ef}
 .score{color:var(--accent);font-size:.95rem;font-weight:650;font-variant-numeric:tabular-nums}
 .prediction{margin-top:4px;color:var(--muted);font-size:.875rem;line-height:1.4}
+.verdict-label{font-weight:650}
 .verdict[data-correct="true"]{color:var(--accent)}
 .verdict[data-correct="false"]{color:#ffb5a5}
 .score-settings{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px}
@@ -91,7 +92,7 @@ dialog img{display:block;max-width:100%;max-height:calc(100dvh - 104px);object-f
   <section class="comparison" aria-labelledby="detection-title">
     <div class="score-guide">
       <h2 id="detection-title">VAE detection results</h2>
-      <p class="muted">The score is the negative of the reconstruction error (−MAE). Closer to zero means the detector ranks the image as more likely to be AI-generated.</p>
+      <p class="muted">The score is the negative of the reconstruction error (−MAE). Closer to zero means more likely to be AI-generated. The verdict is the detector's prediction.</p>
     </div>
     <figure>
       <a class="photo" id="real" data-label="Original photo"><img width="512" height="512" alt=""><span class="failed">Image unavailable</span></a>
@@ -164,7 +165,7 @@ const inputLabels = { real: 'Original', flux: 'FLUX image', sd35: 'SD3.5 image' 
 const detectors = Object.entries(vaeErrors).map(([label, rows]) => ({
   label, rows, realScores: rows.map(([error]) => -error).sort((a, b) => b - a)
 }));
-const detectorTemplate = '<div class="detector-header"><span class="detector-name"></span><span class="score"></span></div><div class="prediction"><span class="predicted-label"></span><span class="verdict"></span></div>';
+const detectorTemplate = '<div class="detector-header"><span class="detector-name"></span><span class="score"></span></div><div class="prediction"><span><span class="verdict-label">Verdict:</span> <span class="predicted-label"></span></span><span class="verdict"></span></div>';
 const cards = Object.entries(formats).map(([id, extension]) => {
   const link = lookup(id);
   const container = link.closest('figure').querySelector('.detectors');
@@ -270,7 +271,6 @@ function showScores() {
       readout.score.textContent = formatScore(score);
       readout.score.setAttribute('aria-label', label + ' detection score: ' + formatScore(score));
       readout.prediction.textContent = predictedAi ? 'AI-generated' : 'Real';
-      readout.prediction.setAttribute('aria-label', 'Predicted: ' + readout.prediction.textContent);
       readout.verdict.textContent = correct ? 'Correct' : 'Incorrect';
       readout.verdict.dataset.correct = String(correct);
     }
