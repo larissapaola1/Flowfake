@@ -33,7 +33,7 @@ button:disabled{opacity:.45;cursor:default}
 .selection{display:flex;gap:14px;align-items:baseline;justify-content:space-between;margin:20px 1px 12px}
 .caption{margin:0;font-size:clamp(1rem,2.3vw,1.25rem);line-height:1.4}
 #position{white-space:nowrap;font-variant-numeric:tabular-nums}
-.comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.7vw,18px)}
+.comparison,.reconstruction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.7vw,18px)}
 .score-guide{grid-column:1/-1}
 .score-guide h2{margin:0 0 4px;font-size:clamp(1.05rem,2.4vw,1.3rem)}
 .score-guide p{margin:0;line-height:1.45}
@@ -63,6 +63,12 @@ figcaption{display:flex;align-items:center;gap:6px;padding:11px clamp(6px,1.5vw,
 .tag{width:7px;height:7px;border-radius:50%;flex:0 0 7px;background:var(--tag)}
 .footer{margin:15px 0 35px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .footer p{margin:0}
+.reconstructions{margin:0 0 42px;padding-top:20px;border-top:1px solid var(--line)}
+.recon-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.recon-header h2{margin:0;font-size:clamp(1.2rem,2.6vw,1.55rem)}
+.reconstructions p{margin:8px 0;line-height:1.5}
+.reconstruction-row h3{margin:18px 0 8px;font-size:1rem}
+.reconstruction-grid figure{max-width:260px}
 dialog{border:1px solid var(--line);border-radius:14px;color:inherit;background:#1b2425;padding:12px;max-width:calc(100vw - 22px);max-height:calc(100dvh - 22px)}
 dialog::backdrop{background:rgb(0 0 0 / .8)}
 .detail-header{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:10px}
@@ -117,6 +123,21 @@ dialog img{display:block;max-width:100%;max-height:calc(100dvh - 104px);object-f
     <button type="button" id="share">Copy image link</button>
     <output id="share-status" class="muted" aria-live="polite" hidden></output>
   </div>
+  <section class="reconstructions" aria-labelledby="recon-title">
+    <div class="recon-header">
+      <h2 id="recon-title">VAE reconstructions</h2>
+      <button type="button" id="next-reconstruction">Next set with reconstructions</button>
+    </div>
+    <p class="muted" id="recon-description"></p>
+    <p id="recon-unavailable" class="muted" hidden>Reconstruction images were not saved for this set.</p>
+    <div id="recon-rows" hidden></div>
+    <template id="recon-tile">
+      <figure>
+        <a class="photo"><img width="512" height="512" loading="lazy" alt=""><span class="failed">Image unavailable</span></a>
+        <figcaption></figcaption>
+      </figure>
+    </template>
+  </section>
   <noscript>This gallery uses JavaScript to switch between examples.</noscript>
 </main>
 <dialog id="detail" aria-labelledby="detail-title">
@@ -126,6 +147,8 @@ dialog img{display:block;max-width:100%;max-height:calc(100dvh - 104px);object-f
 <script>
 const images = [["000000000802","A kitchen with a refrigerator, stove and oven with cabinets."],["000000001503","A computer on a desk next to a laptop."],["000000011760","A group of zebras walking away from trees."],["000000013004","a banana is laying on a small plate"],["000000014007","A cat stands on top of a blue electric device."],["000000015338","A yellow bus is on a street near a black guard rail."],["000000020107","The fire hydrant has some writing on its side."],["000000022192","A dog is sitting on an unmade bed with pillows."],["000000024919","A herd of elephants standing on top of a field."],["000000030785","A plate filled with a bowl of vegetables and two slices of bread with a spread on them."],["000000032285","A white toilet sitting next to a toilet paper roller."],["000000036678","The Big Ben clock tower towering over the city of London."],["000000039670","A train traveling through rural countryside lined with trees."],["000000040471","An older picture of a large kitchen with white appliances."],["000000041872","A bedroom with built in television and open fireplace"],["000000047010","A pond of water with three giraffe walking in the dirt."],["000000047769","a black table and stools sitting next to two windows with shutters"],["000000049761","A herd of cattle and zebra standing next to each other on a  field."],["000000061171","A herd of black and white cows eating dry grass."],["000000065485","A dog driving an SUV in an open grass covered field."],["000000066635","A desk area with a computer monitor, keyboard and mouse."],["000000066817","A white plate topped with meat veggies and rice with sauce."],["000000066926","Several rows of donuts sitting on a table."],["000000076731","A pen is sitting on top of a laptop."],["000000078266","Kitchen utensils and appliances have been left unattended"],["000000079408","A red stop sign sitting next to a forest."],["000000080949","A KITTEN NAPPING ON THE KEYBOARD OF A LAPTOP."],["000000081061","A couch sitting on top of a field of grass."],["000000088218","Signs proclaim the famous Haight Ashbury intersection and district."],["000000088462","A large yellow school bus stopping on a road."],["000000089045","a living room with a couch and piano"],["000000089271","A cat wearing a hat while resting it's paws on top of a chair."],["000000090108","A white bathroom sink sitting under a bathroom window."],["000000098261","Two brown and black birds staring on a curved wire."],["000000099428","A stack of different electronics devices on a table."],["000000100274","A long train traveling through a train yard."],["000000100283","A stop sign on the corner in front of a row of stores."],["000000101787","An airplane flies high above in the sky with telephone lines in the picture as well."],["000000104198","A sign is next to an ornate white gazebo."],["000000106281","Two trains passing each other on seperate tacks."],["000000108440","A train that is on a rail over a bridge."],["000000108864","Two elephants cross tusks in confrontation in a field"],["000000109441","A square reflective glass building sitting next to a street light."],["000000116825","A cat leans over a desk and paws at an army knife."],["000000124659","A living room with a large green couch and office desk."],["000000125072","Cattle grazing on grass near a lake surrounded by mountain.."],["000000125778","A living room with dark colored furniture and a fire place."],["000000125806","Two black cows facing each other with woods behind them."],["000000127624","A train next to a train station with city in background."],["000000131379","The browned cracked crust of a baked berry pie."],["000000131431","A large building with a clock on the front of it"],["000000132116","The two bowls have a salad in them."],["000000136772","a small bowl of fruit on a table"],["000000139260","There is a banana split with whipped cream and a cherry."],["000000141597","A large cargo van parked in front of a smart car."],["000000148730","a boat is sitting next to a dock"],["000000148957","A box contains six donuts with varying types of glazes and toppings."],["000000152870","A giraffe standing on a grass covered field."],["000000155179","an upclose photo of a cake with chocolate pieces"],["000000155443","A train pulling into the station in a city."],["000000157807","a cat that is standing on a toilet and next to a sink"],["000000163155","A cat crouched over sitting by a brick wall."],["000000166426","Beef and vegetables on a plate sitting on a table."],["000000167159","a doll with a bonnet and a book on a pillow"],["000000168593","There are two refrigerators in this dirty, rundown kitchen."],["000000175387","Bathroom stall with green door in commercial business."],["000000176446","A yellow not book sitting on top of a desk next to a laptop."],["000000180296","a  doll sitting on top of an open suitcase"],["000000185802","A banana in a little chair near a window."],["000000188906","A dessert dish includes sprigs for garnish on this banana dish."],["000000189310","A living area with a red couch, mirror, window and painting."],["000000190236","An office cubicle with four different types of computers."],["000000192904","The tray on the bed has a pastry and two mugs on it."],["000000194216","An outdoor area with a large bear and two smaller bears facing the wooded tree area."],["000000194832","A television screen is displayed in an empty bus."],["000000195165","A bathroom with a lot of items near the sink and counter."],["000000196754","There is a stop sign outside of a bus window."],["000000198960","A group of sheep standing next to each other on a field."],["000000205542","A teddy bear is placed on a metallic sculpture."],["000000209613","Three look alike dogs are herding sheep into a pile."],["000000209747","A gray and white kitten sitting in a bathroom sink."],["000000210502","Part of train car with a door to the rear connected to the car behind it"],["000000217060","The airplane is flying near a cloud in the sky."],["000000221281","A group of giraffes walking in the sand."],["000000223090","A white plate topped with dicked up lettuce next to carrots."],["000000223789","a rome with rose flowers and a sink"],["000000225757","A desk with multiple computers and cell phones."],["000000225946","A train traveling through the countryside next to a dirt road."],["000000226171","A computer monitor sitting above a computer keyboard."],["000000227187","a table that has some bananas on it"],["000000236730","A zebra staring blankly near a watering hole."],["000000239627","A white kitchen sink filled with dishes and eating utensils."],["000000240767","A red brick building with a street sign sitting outside of it."],["000000241319","A bathroom sink with two toothbrushes facing each other."],["000000243344","Awake cat near ceiling on a closed refrigerator"],["000000244181","A plate holding a sandwich on a blue mat."],["000000245102","A bright red light that is on the side of a snow covered street."],["000000253002","Closeup of a logo on a blue and red bus."],["000000253433","a little teddy bear dressed in some BDSM gear and chains"],["000000263796","A red toilet in a very small bathroom."],["000000265108","A blue piece of luggage sitting up against the side of a building."],["000000265518","A white and black plate topped with food next to a cup of coffee."],["000000266082","A red fire hydrant in front of a skyscraper"],["000000277689","Lavishly decorated cake and empty drinking glasses await their tropical guests"],["000000283070","some oranges that are sitting on some wood"],["000000283113","A couple of hot dogs on a paper plate."],["000000287959","a sandwich that has something green and red in it"],["000000288882","Two large giraffes inside a fenced area interact with one another"],["000000293474","a yellow and black fire hydrant on the sidewalk"],["000000293804","A living room with a fire place and furniture."],["000000296634","Three white bowls of food that include soup and vegetables."],["000000297343","A stop sign has been placed upside-down in the grass beside a building."],["000000308466","A bathroom containing a toilet, sink and bathtub with shower, with no accessories."],["000000308476","A polar bear standing on a rock formation in an enclosure."],["000000310200","The dessert has been split into two halves on the plate."],["000000316015","A cat is sitting on a desk next to a computer."],["000000318238","two dachshunds and a cat sleep on a bed"],["000000322895","A living room that has a bunch of different couches."],["000000323151","A pizza sitting on top of a white plate next to a glass of beer."],["000000326627","A building that has a rainbow above it."],["000000332455","a close up of a toilet with a pink seat and lid"],["000000333772","The two cats are laying beside of the computer on the keyboard."],["000000338901","a brown white and black dog is laying on a gray couch"],["000000342006","a castle and the big ben clocktower next to a river"],["000000342295","A white toilet sitting next to a bath tub filled with paintings."],["000000344059","Two tall giraffes standing next to each other by trees."],["000000344621","A living room filled with furniture and  set of glass doors."],["000000344816","The train engine is followed by a line of open cars."],["000000350054","a cat sitting on a table next to a tv in a living room."],["000000357501","A gold colored pair of scissors cutting into a piece of bejeweled fabric with other bejeweled items in the background."],["000000359855","A broken suitcase is on the side of the road."],["000000361180","A brown bear walking with rocks in the background."],["000000365098","An empty boat in the water near a tree"],["000000365207","rear view mirror reflection showing a dog in the back seat"],["000000365766","A kitchen area with a stove, sink and microwave."],["000000366178","a road that has some snow all around it"],["000000366611","A dog is chewing on a soccer ball."],["000000377670","Teddy bears are re-enacting soldiers on the beach with others looking on."],["000000379453","An Air Force jet flying in a deep blue sky."],["000000385997","A living room filled with furniture and a large window."],["000000394611","Two tall giraffes graze on bushes in an open field."],["000000395343","three vases with flowers inside on a table"],["000000399560","a small kitten inside of a laptop on the floor"],["000000400082","A hotdog, fries and a drink sit on a table beside a book."],["000000402992","Cattle lie in the grass to chew their cud."],["000000410428","A herd of sheep are grazing in a green field."],["000000414676","A very tall brick clock tower with a clock on each of it's sides."],["000000416758","A herd of black and white cattle standing on a lush green hillside."],["000000420230","An elephant is walking forward in a field."],["000000427649","A small white boat sits on some calm water under a snow capped mountain."],["000000431727","A pair of bears climb up in a tree."],["000000433192","A laptop that is sitting on a bed."],["000000434479","THERE IS PIZZA ON THE PLATE ON THE TABLE"],["000000442661","a giraffe stares out of a glass window"],["000000442993","A large clock tower towering over a city glowing brightly at night."],["000000451150","Half a dozen donuts are sitting in a box."],["000000452891","A white dog standing on top of a wooden bench."],["000000458702","A view of a street with some trees around it."],["000000458790","A view from the inside of a train from a side window."],["000000460494","Assorted meal sitting on a plate with a white glass of milk."],["000000463037","A plane site on a grassy country runway."],["000000463283","An alcoholic beverage with an orange slice in it."],["000000465585","An aluminum pan full of chopped broccoli and carrots."],["000000474881","Horned mountain goats enjoying green grass next to the snow"],["000000484296","Two zebras in a forest between many trees."],["000000488075","The living room and kitchen of a home."],["000000489046","A bird sitting inside of a green bush outside"],["000000490125","White birds are gathered around a water puddle."],["000000493613","A pair of shoes flips over a skateboard on a road."],["000000493799","A plate topped with vegetables, meat and fruit."],["000000494427","A laptop computer sitting on top of a wooden table."],["000000498463","A metallic refrigerator freezer sitting in a kitchen."],["000000500613","An old firetruck sits empty in a parking lot."],["000000504711","A fork rests on a plate next to a piece of cake."],["000000505565","The birds are standing on the grass and dirt."],["000000508602","Bird standing on car roof near covered pavilion."],["000000511453","A pizza with french fries on it on a table."],["000000512403","A vase of feathers on a shelf by some art."],["000000522751","A view of a stoplight by a street."],["000000523241","A busy street with several lanes and a crossing sign in the foreground."],["000000526256","Large brick building with towers and clocks in daytime."],["000000526751","A boat sitting on top of a beach next to a body of water."],["000000529568","A big fancy glass chandelier hanging in a small kitchen."],["000000540502","A white refrigerator and a counter in a room."],["000000540962","A living room has white furniture and fire place."],["000000543528","A big plane flying low  on a cloudy sky"],["000000547502","Four dogs playing with a Frisbee on a lawn."],["000000550939","A green street sign sitting on top of a pole."],["000000552371","Close up of two horses inside of the fence"],["000000559513","a blue plate with some shrimp a fork knife and other  items of food"],["000000559707","A plate of broccoli, ham, pasta and parmesan."],["000000561465","Donuts in a box and a type of meat on a plate."],["000000562197","Pictures of different types of prepared food containing beans."],["000000565391","A jeep with a dead bird on the windshield."],["000000565469","there is a very tall tower with a clock at the top"],["000000565989","Large clock sitting on the side of a large building."],["000000570169","a brown teddy bear and some wooden block toys"],["000000571804","Ten porcelain pieces with floral patterns painted on them."],["000000578236","A large lizard sitting on stone steps with three birds."],["000000579091","A plate of broccoli and meat on a table."]];
 const assetBase = 'https://raw.githubusercontent.com/larissapaola1/Flowfake/d2274efcd9835ca277a8db40f95bc3a3f5bbd60b/data/';
+const reconstructionBase = new URL('../reconstruction/coco-reconstruction-sample-20/', assetBase).href;
+const reconstructionIds = new Set(["000000032285","000000078266","000000100274","000000148730","000000168593","000000176446","000000192904","000000198960","000000239627","000000253433","000000277689","000000288882","000000338901","000000342295","000000357501","000000359855","000000427649","000000458790","000000565391","000000565469"]);
 const lookup = (id) => document.getElementById(id);
 const select = lookup('examples');
 const cutoff = lookup('cutoff');
@@ -137,6 +160,7 @@ const detailImage = lookup('detail-image');
 const share = lookup('share');
 const shareStatus = lookup('share-status');
 const formats = { real: 'jpg', flux: 'png', sd35: 'png' };
+const inputLabels = { real: 'Original', flux: 'FLUX image', sd35: 'SD3.5 image' };
 const detectors = Object.entries(vaeErrors).map(([label, rows]) => ({
   label, rows, realScores: rows.map(([error]) => -error).sort((a, b) => b - a)
 }));
@@ -158,6 +182,30 @@ const cards = Object.entries(formats).map(([id, extension]) => {
   });
   return { id, extension, link, image: link.querySelector('img'), label: link.dataset.label, readouts };
 });
+const savedExamples = images.flatMap(([id], index) => reconstructionIds.has(id) ? [index] : []);
+const reconstructionRows = lookup('recon-rows');
+const tileTemplate = lookup('recon-tile');
+const reconstructionTiles = [];
+for (const [model, modelLabel] of [['flux','FLUX VAE'], ['sd35','SD3.5 VAE']]) {
+  const row = document.createElement('section');
+  row.className = 'reconstruction-row';
+  const heading = document.createElement('h3');
+  heading.textContent = modelLabel;
+  const grid = document.createElement('div');
+  grid.className = 'reconstruction-grid';
+  for (const [source, inputLabel] of Object.entries(inputLabels)) {
+    const tile = tileTemplate.content.cloneNode(true);
+    const link = tile.querySelector('a');
+    const image = link.querySelector('img');
+    const label = modelLabel + ' reconstruction of ' + inputLabel;
+    tile.querySelector('figcaption').textContent = inputLabel;
+    reconstructionTiles.push({ model, source, link, image, label });
+    grid.append(tile);
+  }
+  row.append(heading, grid);
+  reconstructionRows.append(row);
+}
+lookup('recon-description').textContent = 'See how each VAE rebuilt the original, FLUX, and SD3.5 images. Saved for ' + savedExamples.length + ' of ' + images.length + ' sets.';
 const preferred = Math.max(0, images.findIndex(([id]) => Number(id) === 338901));
 let current = preferred;
 let dialogTrigger;
@@ -182,7 +230,22 @@ function show(index, updateUrl = true) {
     image.src = link.href;
   }
   showScores();
+  showReconstructions(id, caption);
   if (updateUrl) updateLink();
+}
+function showReconstructions(id, caption) {
+  const available = reconstructionIds.has(id);
+  reconstructionRows.hidden = !available;
+  lookup('recon-unavailable').hidden = available;
+  if (!available) return;
+  for (const { model, source, link, image, label } of reconstructionTiles) {
+    link.removeAttribute('data-failed');
+    link.removeAttribute('aria-disabled');
+    link.href = reconstructionBase + model + '/vae/images/' + source + '/' + id + '.png';
+    link.setAttribute('aria-label', 'Enlarge ' + label);
+    image.alt = label + '. Caption: ' + caption;
+    image.src = link.href;
+  }
 }
 function formatScore(score) {
   return score.toFixed(4).replace('-', '−');
@@ -233,7 +296,10 @@ cutoff.addEventListener('change', updateLink);
 previous.addEventListener('click', () => show(current - 1));
 next.addEventListener('click', () => show(current + 1));
 window.addEventListener('hashchange', readUrl);
-for (const { link, image, label } of cards) {
+lookup('next-reconstruction').addEventListener('click', () => {
+  show(savedExamples.find((index) => index > current) ?? savedExamples[0]);
+});
+for (const { link, image, label } of [...cards, ...reconstructionTiles]) {
   image.addEventListener('error', () => {
     link.setAttribute('data-failed', '');
     link.setAttribute('aria-disabled', 'true');
