@@ -54,17 +54,20 @@ figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-
 figcaption{display:flex;align-items:center;gap:6px;padding:11px clamp(6px,1.5vw,16px);font-weight:650;font-size:clamp(.875rem,1.9vw,1.08rem)}
 .score-columns{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:5px clamp(6px,1.5vw,16px);border-top:1px solid var(--line);background:#222d2e;color:var(--muted);font-size:.875rem}
 .score-column{margin-left:auto;text-align:right}
-.detector{padding:8px clamp(6px,1.5vw,16px);border-top:1px solid var(--line)}
+.detector{padding:8px clamp(6px,1.5vw,16px);border-top:1px solid var(--status-border,var(--line));background:var(--status-fill,transparent)}
 .detector-header,.prediction{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
 .detector-name{font-size:.875rem;font-weight:650;color:#f0f3ef}
-.score{color:var(--accent);font-size:.95rem;font-weight:650;font-variant-numeric:tabular-nums}
+.score{color:#f0f3ef;font-size:.95rem;font-weight:650;font-variant-numeric:tabular-nums}
 .prediction{margin-top:4px;color:var(--muted);font-size:.875rem;line-height:1.4}
 .verdict-label{font-weight:650}
-.verdict[data-correct="true"]{color:var(--accent)}
-.verdict[data-correct="false"]{color:#ffb5a5}
+.detector[data-correct="true"],.cutoff-result[data-correct="true"]{--status-fill:#20372a;--status-border:#416951;--status-text:#c8f0a5}
+.detector[data-correct="false"],.cutoff-result[data-correct="false"]{--status-fill:#3b282a;--status-border:#875052;--status-text:#ffb5a5}
+.verdict,.set-result{color:var(--status-text,var(--muted));font-weight:650}
 .score-settings{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px}
 .score-settings p{margin:0;line-height:1.5}
 .score-settings p+p{margin-top:6px}
+.cutoff-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.cutoff-result{min-width:0;display:grid;gap:3px;padding:10px;border:1px solid var(--status-border,var(--line));border-radius:9px;background:var(--status-fill,transparent);font-size:.875rem;line-height:1.4}
 .threshold{min-width:0}
 .threshold label{display:flex;justify-content:space-between;gap:10px;margin:0}
 .threshold output{font-variant-numeric:tabular-nums;color:#f0f3ef}
@@ -139,7 +142,14 @@ dialog img{display:block;max-width:100%;max-height:calc(100dvh - 104px);object-f
     <label for="cutoff">False-alarm target <output id="cutoff-value" for="cutoff"></output></label>
     <input id="cutoff" type="range" min="0" max="50" step="5" value="10" aria-describedby="false-alarm-help cutoff-detail">
     <p class="muted" id="false-alarm-help"></p>
-    <p class="muted" id="cutoff-detail"></p>
+    <div class="cutoff-results" id="cutoff-detail" aria-label="Results at this cutoff">
+      <div class="cutoff-result" id="cutoff-flux">
+        <strong></strong><span class="muted"></span><span class="set-result"></span>
+      </div>
+      <div class="cutoff-result" id="cutoff-sd35">
+        <strong></strong><span class="muted"></span><span class="set-result"></span>
+      </div>
+    </div>
   </div>
   <div class="footer">
     <p class="muted">Tap an image to enlarge it.</p>
@@ -187,6 +197,10 @@ const formats = { real: 'jpg', flux: 'png', sd35: 'png' };
 const inputLabels = { real: 'Original', flux: 'FLUX image', sd35: 'SD3.5 image' };
 const models = { flux: 'FLUX', sd35: 'SD3.5' };
 const modelIds = Object.keys(models);
+const cutoffCards = modelIds.map((id) => {
+  const panel = lookup('cutoff-' + id);
+  return { panel, name: panel.querySelector('strong'), falseAlarms: panel.querySelector('.muted'), result: panel.querySelector('.set-result') };
+});
 const experimentViews = Object.fromEntries(Object.entries(experiments).map(([key, experiment]) => {
   const savedIds = new Set(experiment.saved);
   return [key, {
@@ -210,6 +224,7 @@ const cards = Object.entries(formats).map(([id, extension]) => {
     element.innerHTML = detectorTemplate;
     container.append(element);
     return {
+      panel: element,
       name: element.querySelector('.detector-name'),
       score: element.querySelector('.score'),
       prediction: element.querySelector('.predicted-label'),
@@ -307,24 +322,30 @@ function showScores() {
   const target = Math.ceil(realCount * percent / 100);
   lookup('cutoff-value').textContent = percent + '%';
   lookup('false-alarm-help').textContent = 'At ' + percent + '%, each detector’s cutoff is set to flag about ' + target + ' of the ' + realCount + ' real photos in this gallery as AI-generated.';
-  const summaries = detectors.map(({ label, rows, realScores }, detectorIndex) => {
+  detectors.forEach(({ label, rows, realScores }, detectorIndex) => {
     const threshold = getThreshold(realScores, percent);
+    let correctCount = 0;
     for (const [index, card] of cards.entries()) {
       const score = -rows[current][index];
       const predictedAi = score >= threshold;
       const correct = predictedAi === (card.id !== 'real');
+      correctCount += Number(correct);
       const readout = card.readouts[detectorIndex];
       readout.name.textContent = label;
       readout.score.textContent = formatScore(score);
       readout.score.setAttribute('aria-label', label + ' detection score: ' + formatScore(score));
       readout.prediction.textContent = predictedAi ? 'AI-generated' : 'Real';
       readout.verdict.textContent = correct ? '✓ Correct' : 'X Incorrect';
-      readout.verdict.dataset.correct = String(correct);
+      readout.panel.dataset.correct = String(correct);
     }
     const flagged = realScores.filter((score) => score >= threshold).length;
-    return label + ' flags ' + flagged + '/' + realScores.length;
+    const summary = cutoffCards[detectorIndex];
+    const allCorrect = correctCount === cards.length;
+    summary.panel.dataset.correct = String(allCorrect);
+    summary.name.textContent = label;
+    summary.falseAlarms.textContent = flagged + '/' + realScores.length + ' real photos flagged';
+    summary.result.textContent = (allCorrect ? '✓ ' : 'X ') + correctCount + '/' + cards.length + ' correct in this set';
   });
-  lookup('cutoff-detail').textContent = 'At this setting: ' + summaries.join(' · ') + '.';
 }
 function updateLink() {
   history.replaceState(null, '', '#image=' + Number(images[current][0]) + '&fpr=' + cutoff.value + '&method=' + selectedMethod());
